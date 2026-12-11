@@ -1,0 +1,70 @@
+#!/bin/sh
+set -eu
+
+mode="${1:-${CYAN_WEBSTACK:-php}}"
+mkdir -p /srv
+
+if [ ! -f /srv/index.html ]; then
+  cat > /srv/index.html <<'HTML'
+<!doctype html><meta charset="utf-8"><title>CyanBox · 锡安匣运行时</title>
+<body style="font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:24px;border:1px solid #e5e7eb">
+<h1>锡安匣 · CyanBox 服务端就绪</h1><p>当前实例由 /usr/local/bin/cyan-webstack 自动引导。</p>
+</body>
+HTML
+fi
+
+case "$mode" in
+  php|web-stack)
+    mkdir -p /run/php
+    fpm=$(find /usr/sbin -name 'php-fpm*' -type f | head -1)
+    [ -n "$fpm" ] && "$fpm" -D
+    exec caddy run --config /etc/cyanbox.Caddyfile --adapter caddyfile
+    ;;
+  go)
+    if [ ! -f /srv/app.go ]; then
+      cat > /srv/app.go <<'GO'
+package main
+import ("fmt"; "log"; "net/http")
+func main() {
+  http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+    w.Header().Set("Content-Type", "text/html; charset=utf-8")
+    fmt.Fprintln(w, "<h1>CyanBox Go Runtime Ready</h1>")
+  })
+  log.Fatal(http.ListenAndServe(":8080", nil))
+}
+GO
+    fi
+    if [ ! -x /srv/web ]; then
+      (cd /srv && go build -o /srv/web /srv/app.go)
+    fi
+    exec /srv/web
+    ;;
+  node)
+    if [ ! -f /srv/app.js ]; then
+      cat > /srv/app.js <<'JS'
+const http = require('node:http');
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+  res.end('<h1>CyanBox Node.js Runtime Ready</h1>\n');
+}).listen(8080, '0.0.0.0');
+JS
+    fi
+    exec node /srv/app.js
+    ;;
+  python)
+    if [ ! -f /srv/app.py ]; then
+      cat > /srv/app.py <<'PY'
+from flask import Flask
+app = Flask(__name__)
+@app.get('/')
+def index():
+    return '<h1>CyanBox Python Runtime Ready</h1>\n'
+PY
+    fi
+    exec gunicorn --chdir /srv --bind 0.0.0.0:8080 app:app
+    ;;
+  *)
+    echo "Unsupported cyan-webstack mode: $mode" >&2
+    exit 64
+    ;;
+esac

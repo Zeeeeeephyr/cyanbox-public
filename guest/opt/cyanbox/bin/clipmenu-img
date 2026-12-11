@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -u
+CM_LAUNCHER="$HOME/.local/bin/clipmenu-launcher" /usr/local/bin/clipmenu "$@"
+RC=$?
+[ "$RC" -eq 10 ] && exit 0
+exit "$RC"

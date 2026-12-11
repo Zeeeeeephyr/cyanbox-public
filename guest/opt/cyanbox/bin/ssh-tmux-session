@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+SESS="ssh-ws-$$"
+tmux new-session -d -s "$SESS" -n "DEV" -c "$HOME"
+
+# 格式: "标签名|1=点标签秒连,0=按回车再连|SSH命令"
+NODES=(
+  "daben|1|ssh -o ConnectTimeout=5 root@192.168.12.2"
+  "pve|1|ssh -o ConnectTimeout=5 root@192.168.11.2"
+  "dianxin|1|ssh -o ConnectTimeout=5 root@118.181.137.164"
+  "aliyun|1|ssh -o ConnectTimeout=5 root@8.137.153.255"
+  "win10|0|ssh -o ConnectTimeout=5 administrator@192.168.11.191"
+  "win10big|0|ssh -o ConnectTimeout=5 administrator@192.168.12.192"
+  "macos|0|ssh -o ConnectTimeout=5 zephyr@192.168.11.55"
+)
+
+IDX=2
+for entry in "${NODES[@]}"; do
+  NAME="${entry%%|*}"
+  REST="${entry#*|}"
+  AUTO="${REST%%|*}"
+  CMD="${REST#*|}"
+  if [ "$AUTO" = "1" ]; then
+    RUNNER='while [ "$(tmux display-message -p -t "$TMUX_PANE" "#{window_active}" 2>/dev/null)" != "1" ]; do sleep 0.05; done; echo ">>> '"$CMD"'"; '"$CMD"'; exec bash'
+  else
+    RUNNER='echo "按 Enter 连接: '"$CMD"'  (Ctrl+C 进入本地终端)"; read -r && { echo ">>> '"$CMD"'"; '"$CMD"'; }; exec bash'
+  fi
+  tmux new-window -t "$SESS:$IDX" -n "$NAME" -c "$HOME" bash -c "$RUNNER"
+  tmux set-option -w -t "$SESS:$IDX" @ssh_cmd "$CMD"
+  IDX=$((IDX + 1))
+done
+
+tmux select-window -t "$SESS:1"
+exec tmux attach-session -t "$SESS" \; set-option destroy-unattached on

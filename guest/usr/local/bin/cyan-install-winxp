@@ -1,0 +1,68 @@
+#!/bin/sh
+set -eu
+mkdir -p /usr/share/themes /usr/share/icons /usr/share/backgrounds/cyanbox
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# 优先尝试高仿 Windows XP 主题项目 rozniak/xfce-winxp-tc + ashdxt/xfce-winxp-tc-Installer
+if timeout 180s git clone --depth 1 https://github.com/ashdxt/xfce-winxp-tc-Installer.git "$tmp/installer" 2>/dev/null \
+   && timeout 180s git clone --depth 1 https://github.com/rozniak/xfce-winxp-tc.git "$tmp/winxp-tc" 2>/dev/null; then
+  cp -r "$tmp/winxp-tc"/* /usr/share/themes/ 2>/dev/null || true
+  if [ -x "$tmp/installer/configuration.sh" ]; then
+    sh "$tmp/installer/configuration.sh" || true
+  fi
+fi
+
+# 遇依赖冲突或缺失完整 Luna 资源时，平滑回退至 B00merang-Project/windows-xp Luna 主题与图标
+if [ ! -d /usr/share/themes/Windows-XP-Luna ] && [ ! -d /usr/share/themes/WinXP-Luna ]; then
+  if timeout 120s git clone --depth 1 https://github.com/B00merang-Project/Windows-XP.git "$tmp/luna" 2>/dev/null; then
+    cp -r "$tmp/luna" /usr/share/themes/Windows-XP-Luna
+  fi
+  if timeout 120s git clone --depth 1 https://github.com/B00merang-Project/Windows-XP-Icons.git "$tmp/icons" 2>/dev/null; then
+    cp -r "$tmp/icons" /usr/share/icons/Windows-XP-Icons
+  fi
+fi
+
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+cat > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Windows-XP-Luna"/>
+    <property name="IconThemeName" type="string" value="Windows-XP-Icons"/>
+  </property>
+</channel>
+XML
+cat > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="theme" type="string" value="Windows-XP-Luna"/>
+  </property>
+</channel>
+XML
+cat > /usr/share/backgrounds/xp-bliss.svg <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b6cb0"/><stop offset="100%" stop-color="#90cdf4"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#48bb78"/><stop offset="100%" stop-color="#276749"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <path d="M0 720 Q 560 520 1120 680 T 1920 640 L 1920 1080 L 0 1080 Z" fill="url(#hill)"/>
+</svg>
+SVG
+ln -sf /usr/share/backgrounds/xp-bliss.svg /usr/share/backgrounds/xp-bliss.jpg
+cat > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitorVNC-0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xp-bliss.svg"/>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>
+XML

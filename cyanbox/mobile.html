@@ -1,0 +1,706 @@
+<!doctype html>
+<!--
+  锡安匣 · CyanBox — Powered by 波波云 · BoboCloud
+  Tactical HUD Engine incorporates HALOFLUX by Ryder191 (https://github.com/Ryder191/haloflux)
+  Licensed under the PolyForm Noncommercial License 1.0.0. Noncommercial use only.
+  Keep this notice and credit "HALOFLUX by Ryder191" when sharing or remixing.
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <title>锡安匣 · CyanBox — 波波云提供计算支持</title>
+  <meta name="description" content="锡安匣 CyanBox 云原生双模算力与战术控制台，由波波云 BoboCloud 提供计算支持。" />
+  <meta property="og:title" content="锡安匣 · CyanBox" />
+  <meta property="og:description" content="并非那款传奇游戏，只是恰好同名，或许还认识那位作者。波波云提供计算支持。" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  
+  <script>window.IconifyProviders = { '': { resources: ['https://api.iconify.design'] } };</script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/zmodem.js@0.1.10/dist/zmodem.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+  
+  
+  <link rel="stylesheet" href="./css/app.css">
+<script>
+window.__CYANBOX_ENTRY__ = 'mobile';
+localStorage.setItem('cyanbox_view', 'mobile');
+document.addEventListener('DOMContentLoaded', () => {
+  const hideSwitcher = () => {
+    document.querySelectorAll('div, nav').forEach(el => {
+      const txt = (el.textContent || '').replace(/\s+/g, '');
+      if (txt === '首页控制台移动版') el.style.display = 'none';
+    });
+  };
+  hideSwitcher();
+  new MutationObserver(hideSwitcher).observe(document.body, { childList: true, subtree: true });
+});
+</script>
+</head>
+<body class="bg-black text-zinc-100 antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- SVG Displacement Filter for Liquid Glass Rim Refraction -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="liquidGlassRim" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top-Right Floating View Switcher (Exact concise labels) -->
+  <nav id="globalViewSwitcher" aria-label="视图切换"
+    class="fixed top-3 right-3 z-50 flex items-center gap-1 p-1 bg-zinc-950/90 backdrop-blur-md border border-zinc-700/80 shadow-lg">
+    <button type="button" data-view="portal"
+      class="view-switch-btn min-h-[34px] px-3 py-1 text-xs font-medium tracking-tight text-white bg-zinc-800 whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-colors">
+      <iconify-icon icon="lucide:home" class="text-sm"></iconify-icon>
+      <span>首页</span>
+    </button>
+    <button type="button" data-view="hud"
+      class="view-switch-btn min-h-[34px] px-3 py-1 text-xs font-medium tracking-tight text-zinc-400 hover:text-white whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-colors">
+      <iconify-icon icon="lucide:radar" class="text-sm"></iconify-icon>
+      <span>控制台</span>
+    </button>
+    <button type="button" data-view="mobile"
+      class="view-switch-btn min-h-[34px] px-3 py-1 text-xs font-medium tracking-tight text-zinc-400 hover:text-white whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-colors">
+      <iconify-icon icon="lucide:smartphone" class="text-sm"></iconify-icon>
+      <span>移动版</span>
+    </button>
+  </nav>
+
+  <!-- Global Toast Stack -->
+  <div id="toastRoot" class="fixed bottom-24 right-4 z-[95] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Global Modal Overlay (xterm.js / WhoDB iframe / App Details) -->
+  <div id="modalOverlay" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div id="modalCard" class="w-full max-w-4xl border shadow-2xl max-h-[90vh] flex flex-col overflow-hidden" style="background: var(--hud-panel); border-color: var(--hud-line-strong); color: var(--hud-text);">
+      <div class="flex items-center justify-between px-5 py-3 border-b" style="border-color: var(--hud-line);">
+        <h3 id="modalTitle" class="font-display text-sm font-bold truncate" style="color: var(--hud-white);"></h3>
+        <button type="button" id="modalCloseBtn" class="min-w-[40px] min-h-[40px] flex items-center justify-center opacity-70 hover:opacity-100 transition-opacity" style="color: var(--hud-dim);" aria-label="关闭弹窗">
+          <iconify-icon icon="lucide:x" class="text-lg"></iconify-icon>
+        </button>
+      </div>
+      <div id="modalBody" class="p-4 overflow-y-auto text-sm leading-relaxed flex-1 min-h-0"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       VIEW 1: 首页 (FULL-BLEED HERO & BOBOCLOUD ZERO-LOGIN STOREFRONT)
+       =================================================================== -->
+  <main id="view-portal" class="min-h-screen bg-[#07080A] text-zinc-100">
+    <section id="heroSection" class="relative w-screen h-screen overflow-hidden bg-black select-none cursor-crosshair">
+      <video id="heroVideo" src="./lenin_1917.mp4" autoplay loop muted playsinline crossorigin="anonymous" class="hidden"></video>
+      <img id="heroPosterImg" src="./lenin_1917.webp" alt="" crossorigin="anonymous" class="hidden" />
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+      <div class="hero-vignette absolute inset-0 pointer-events-none"></div>
+
+      <!-- Top Header Logo + Wordmark -->
+      <header class="absolute top-4 left-6 md:left-10 z-20 flex items-center gap-3 pointer-events-none">
+        <img src="./logo.webp"
+             onerror="if(!this.dataset.f){this.dataset.f='1';this.src='./logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-block';}"
+             alt="CyanBox" class="w-8 h-8 object-contain shrink-0" />
+        <svg style="display:none" class="w-8 h-8 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" />
+          <path d="M12 22V12M12 12L21 7M12 12L3 7" />
+        </svg>
+        <span class="font-display text-lg md:text-xl font-bold tracking-tight text-white whitespace-nowrap">锡安匣 · CyanBox</span>
+      </header>
+
+      <!-- Hero Centerpiece -->
+      <div class="relative z-20 h-full max-w-5xl mx-auto px-6 md:px-12 flex flex-col justify-center items-start pointer-events-none">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs tracking-wider text-zinc-300 mb-4 tabular-nums">
+            微虚机 · 容器 · 内网穿透 · 边缘函数
+          </p>
+          <h1 class="font-display font-black text-white tracking-tight leading-[1.08] mb-5"
+              style="font-size: clamp(2.5rem, 5.4vw, 4.75rem); text-wrap: balance;">
+            锡安匣 · CyanBox
+          </h1>
+          <p class="text-lg md:text-2xl font-semibold text-zinc-100 leading-relaxed mb-8 max-w-2xl" style="text-wrap: balance;">
+            并非那款传奇游戏，只是恰好同名，或许还认识那位作者。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pointer-events-auto">
+            <a href="#bobocloud-store"
+               class="min-h-[44px] px-6 py-2.5 bg-white text-black font-bold text-sm hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2">
+              <iconify-icon icon="lucide:server" class="text-base"></iconify-icon>
+              <span>开通云主机</span>
+            </a>
+            <a href="#self-host-guide"
+               class="min-h-[44px] px-6 py-2.5 border border-white/45 bg-black/50 backdrop-blur-sm text-white font-semibold text-sm hover:border-white hover:bg-black/75 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2">
+              <iconify-icon icon="lucide:terminal" class="text-base"></iconify-icon>
+              <span>一键部署</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Credit Bar -->
+      <div class="absolute bottom-0 inset-x-0 z-20 px-6 md:px-10 py-4 border-t border-white/15 bg-black/55 backdrop-blur-sm flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs md:text-sm font-medium text-zinc-200 tracking-wide">
+          波波云提供计算支持 · Powered by BoboCloud
+        </span>
+        <div class="flex items-center gap-4 text-xs font-mono text-zinc-400 tabular-nums">
+          <a href="#capabilities-section" class="text-zinc-200 hover:text-white transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+            <span>浏览能力</span>
+            <iconify-icon icon="lucide:arrow-down" class="text-sm"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plain-Language Capabilities & Self-Hosted Deployment -->
+    <section id="capabilities-section" class="max-w-7xl mx-auto px-6 md:px-10 py-20 border-b border-zinc-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs text-zinc-400 mb-2">核心能力</p>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-white tracking-tight" style="text-wrap: balance;">
+            开箱即用的云端算力与控制面板
+          </h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+          把建站、隔离运行、远程桌面、云手机与内网穿透整合成单一控制台，新手也能直接上手。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-800 border border-zinc-800 mb-14">
+        <article class="bg-[#0B0C0F] p-7 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">01. 双模算力</div>
+          <h3 class="font-display text-lg font-bold text-white">微虚机隔离与轻量容器</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">跑个人博客、API 和建站工具用轻量容器；跑互不干扰的独立系统、测试环境或数据库用微虚机，秒级快照备份。</p>
+        </article>
+        <article class="bg-[#0B0C0F] p-7 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">02. 无垣穿透</div>
+          <h3 class="font-display text-lg font-bold text-white">自动发现端口，一键上线</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">启动时自动识别服务端口，点一下「上线」即通过独立域名访问网页、SSH 或远程桌面；直连 <span class="font-mono text-white">50 Mbps</span>，隧道 <span class="font-mono text-white">~35 Mbps</span>。</p>
+        </article>
+        <article class="bg-[#0B0C0F] p-7 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">03. 云桌面与云手机</div>
+          <h3 class="font-display text-lg font-bold text-white">Linux、Windows 与安卓云手机</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">自带 Linux 云电脑、Windows LTSC 云桌面和 Android 11/14 云手机，打开浏览器即可办公、看网页或调试应用。</p>
+        </article>
+        <article class="bg-[#0B0C0F] p-7 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">04. 代码与构建</div>
+          <h3 class="font-display text-lg font-bold text-white">私有代码库与自动打包</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">内置 Gogs 代码托管与自动化流水线，提交代码自动构建镜像并运行本地工作流检查。</p>
+        </article>
+        <article class="bg-[#0B0C0F] p-7 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">05. 边缘函数</div>
+          <h3 class="font-display text-lg font-bold text-white">轻量脚本与静态网站</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">内置边缘函数运行时与键值存储，几行代码即可发布接口或静态页面，响应时间低至毫秒级。</p>
+        </article>
+        <article class="bg-[#0B0C0F] p-7 space-y-3">
+          <div class="font-mono text-xs text-zinc-500">06. 多端备份</div>
+          <h3 class="font-display text-lg font-bold text-white">一键归档与手机告警</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">支持打包下载本地备份、上传 S3 或群组机器人，并可在异常时通过 Webhook 与手机端推送及时提醒。</p>
+        </article>
+      </div>
+
+      <!-- One-Command Self-Hosting Terminal -->
+      <div id="self-host-guide" class="border border-zinc-800 bg-[#0B0C0F]">
+        <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-zinc-800 bg-zinc-950">
+          <span class="font-display text-sm font-bold text-white">一键自部署命令</span>
+          <div class="flex items-center gap-1 p-1 bg-zinc-900 border border-zinc-800">
+            <button type="button" data-install-os="linux" class="install-os-btn min-h-[34px] px-3 py-1 text-xs font-mono bg-white text-black whitespace-nowrap">Linux AMD64</button>
+            <button type="button" data-install-os="windows" class="install-os-btn min-h-[34px] px-3 py-1 text-xs font-mono text-zinc-400 hover:text-white whitespace-nowrap">Windows</button>
+          </div>
+        </div>
+        <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <pre id="installCommandText" class="font-mono text-xs md:text-sm text-zinc-100 overflow-x-auto whitespace-pre-wrap break-all leading-relaxed">curl -fsSL https://get.cyanbox.cloud/install.sh | sudo bash -s -- --mode=dual --wuyuan-port=19527</pre>
+          <button type="button" id="copyInstallBtn" class="min-h-[42px] px-4 py-2 border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-2">
+            <iconify-icon icon="lucide:copy" class="text-sm"></iconify-icon>
+            <span>复制命令</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BoboCloud Zero-Login Cloud Application Storefront -->
+    <section id="bobocloud-store" class="max-w-7xl mx-auto px-6 md:px-10 py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs text-zinc-400 mb-2">免注册申请</p>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-white tracking-tight" style="text-wrap: balance;">
+            波波云百元内云主机申请台
+          </h2>
+        </div>
+        <div class="font-mono text-xs text-zinc-400 tabular-nums">
+          免注册登录 · 选好规格提交申请 · 邮件签发即用
+        </div>
+      </div>
+
+      <!-- 6 Tier Cards -->
+      <div id="storePlansGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10"></div>
+
+      <!-- Inline Application Form (opens when selecting any tier) -->
+      <div id="storeApplyDrawer" class="hidden border border-zinc-700 bg-[#0B0C10] p-6 md:p-8 mb-10">
+        <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-zinc-800">
+          <div>
+            <div class="font-mono text-xs text-sky-400 mb-1">免登录申请单 · <span id="applyPlanSpec"></span></div>
+            <h3 id="applyPlanTitle" class="font-display text-xl font-bold text-white"></h3>
+          </div>
+          <button type="button" id="closeApplyDrawer" class="min-h-[36px] px-3 border border-zinc-700 text-xs text-zinc-300 hover:text-white">收起</button>
+        </div>
+        <form id="storeApplyForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <label class="block font-mono text-xs text-zinc-400 mb-1.5">1. 子域名前缀</label>
+            <div class="flex items-center bg-zinc-950 border border-zinc-800 focus-within:border-zinc-500">
+              <input id="applyPrefix" type="text" required pattern="[a-z0-9-]{2,24}" placeholder="如 node01"
+                class="flex-1 bg-transparent px-3 py-2.5 font-mono text-xs text-white focus:outline-none" />
+              <span class="px-3 py-2.5 font-mono text-xs text-zinc-500 border-l border-zinc-800 whitespace-nowrap">-commons.3417087.xyz</span>
+            </div>
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-zinc-400 mb-1.5">2. 名称或组织</label>
+            <input id="applyName" type="text" required placeholder="个人代号或团队名称"
+              class="w-full bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-zinc-500" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-zinc-400 mb-1.5">3. 联系方式</label>
+            <input id="applyContact" type="text" required placeholder="邮箱 / 微信 / 手机号"
+              class="w-full bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-zinc-500" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-zinc-400 mb-1.5">4. 详细用途</label>
+            <input id="applyPurpose" type="text" required placeholder="如个人 Git 托管、轻量 Web 服务或安卓测试"
+              class="w-full bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-zinc-500" />
+          </div>
+          <div class="md:col-span-2 flex items-start gap-2.5 pt-1">
+            <input id="applyDisclaimer" type="checkbox" required class="mt-1 w-4 h-4 accent-white shrink-0" />
+            <label for="applyDisclaimer" class="text-xs text-zinc-400 leading-relaxed">
+              我已知晓并同意免责声明：波波云及锡安匣运营方仅提供算力容器基础设施，不对用户部署内容或网络使用行为承担任何法律责任。
+            </label>
+          </div>
+          <div class="md:col-span-2 flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" id="applySubmitBtn" class="min-h-[44px] px-6 py-2.5 bg-white text-black font-bold text-xs hover:bg-zinc-200 transition-colors">
+              提交申请并发送审批邮件
+            </button>
+            <span class="font-mono text-xs text-zinc-500">审批通知将发送至 admin@3417087.xyz</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Review Status Card (PENDING -> REVIEW) -->
+      <div id="storeReviewCard" class="hidden border border-zinc-700 bg-[#0C0D12] p-6 mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs text-amber-400 mb-1">状态: <span id="reviewStatusBadge">REVIEW</span> · 审批邮件已投递至 admin@3417087.xyz</div>
+            <h3 id="reviewTitle" class="font-display text-lg font-bold text-white"></h3>
+            <p class="font-mono text-xs text-zinc-400 mt-1">申请单号: <span id="reviewAppId"></span> · 凭证已安全保存至本地浏览器</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="retryMailBtn" class="min-h-[40px] px-4 py-2 border border-zinc-600 text-xs font-semibold text-white hover:bg-zinc-900">
+              重发邮件
+            </button>
+            <button type="button" id="pollStatusBtn" class="min-h-[40px] px-4 py-2 border border-zinc-700 text-xs font-semibold text-zinc-300 hover:text-white">
+              刷新状态
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Instance Delivery Card (ACTIVE) -->
+      <div id="provisionedDeliveryArea" class="hidden border border-zinc-700 bg-[#0C0E12] p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-zinc-800">
+          <div>
+            <div class="font-mono text-xs text-emerald-400 mb-1">状态: ACTIVE · 实例已签发激活</div>
+            <h3 id="delivTitle" class="font-display text-xl font-bold text-white"></h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="downloadMdBtn"
+              class="min-h-[40px] px-4 py-2 border border-zinc-600 text-white text-xs font-semibold hover:bg-zinc-900 transition-colors whitespace-nowrap">
+              下载配置文档 (.md)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="border border-zinc-800 bg-black/60 p-5 space-y-4">
+            <div class="font-mono text-xs text-zinc-400">直连凭证与无垣公网入口</div>
+            <div class="space-y-3 font-mono text-xs">
+              <div>
+                <div class="text-zinc-500 mb-1">直连终端命令</div>
+                <div class="flex items-center justify-between gap-2 bg-zinc-950 border border-zinc-800 px-3 py-2">
+                  <code id="delivSsh" class="text-zinc-100 truncate"></code>
+                  <button type="button" onclick="copyTextById('delivSsh')" class="text-zinc-400 hover:text-white shrink-0 px-2 py-1">复制</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <div class="text-zinc-500 mb-1">系统用户</div>
+                  <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 px-3 py-2">
+                    <code id="delivUser" class="text-zinc-100"></code>
+                    <button type="button" onclick="copyTextById('delivUser')" class="text-zinc-400 hover:text-white">复制</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-zinc-500 mb-1">初始密码</div>
+                  <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 px-3 py-2">
+                    <code id="delivPass" class="text-zinc-100 truncate"></code>
+                    <button type="button" onclick="copyTextById('delivPass')" class="text-zinc-400 hover:text-white">复制</button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="text-zinc-500 mb-1">无垣 HTTPS 公网地址</div>
+                <div class="flex items-center justify-between gap-2 bg-zinc-950 border border-zinc-800 px-3 py-2">
+                  <code id="delivEndpoint" class="text-sky-400 truncate"></code>
+                  <button type="button" onclick="copyTextById('delivEndpoint')" class="text-zinc-400 hover:text-white shrink-0 px-2 py-1">复制</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border border-zinc-800 bg-black/60 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-zinc-400">入站安全组端口与 IP 白名单</span>
+                <span id="delivSgCount" class="font-mono text-xs text-zinc-500 tabular-nums"></span>
+              </div>
+              <div class="overflow-x-auto mb-4">
+                <table class="w-full text-left font-mono text-xs tabular-nums">
+                  <thead>
+                    <tr class="border-b border-zinc-800 text-zinc-500">
+                      <th class="py-2 pr-2 font-medium">协议/端口</th>
+                      <th class="py-2 pr-2 font-medium">授权源 IP</th>
+                      <th class="py-2 pr-2 font-medium">策略</th>
+                      <th class="py-2 text-right font-medium">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="delivSgTableBody" class="divide-y divide-zinc-900"></tbody>
+                </table>
+              </div>
+            </div>
+            <form id="delivSgForm" class="grid grid-cols-12 gap-2 pt-3 border-t border-zinc-800">
+              <input id="sgPortInput" type="text" placeholder="端口如 8080/TCP" required
+                class="col-span-4 bg-zinc-950 border border-zinc-800 px-2.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-zinc-500" />
+              <input id="sgIpInput" type="text" placeholder="IP如 0.0.0.0/0" value="0.0.0.0/0" required
+                class="col-span-5 bg-zinc-950 border border-zinc-800 px-2.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-zinc-500" />
+              <button type="submit" class="col-span-3 min-h-[36px] bg-zinc-100 text-black text-xs font-bold hover:bg-white transition-colors whitespace-nowrap">
+                添加规则
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-zinc-800/80 py-8 px-6 md:px-10 max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-500">
+      <span>波波云提供计算支持 · Powered by BoboCloud</span>
+      <span class="font-mono">锡安匣 · CyanBox · HALOFLUX Telemetry</span>
+    </footer>
+  </main>
+
+  <!-- ===================================================================
+       VIEW 2: 控制台 (FLAGSHIP TACTICAL HUD CONSOLE · 11 MODULES)
+       =================================================================== -->
+  <div id="view-hud" class="hidden-view h-screen w-screen overflow-hidden flex" style="background: var(--hud-bg); color: var(--hud-text);">
+    <aside id="hudSidebar" class="hud-sidebar shrink-0 h-full flex flex-col justify-between z-30 select-none overflow-hidden">
+      <div class="flex flex-col min-h-0 flex-1">
+        <div class="h-12 px-3.5 flex items-center justify-between border-b" style="border-color: var(--hud-line);">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="./logo.webp"
+                 onerror="if(!this.dataset.f){this.dataset.f='1';this.src='./logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-block';}"
+                 alt="CyanBox" class="hud-logo-img w-6 h-6 object-contain shrink-0" />
+            <svg style="display:none" class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" /><path d="M12 22V12M12 12L21 7M12 12L3 7" />
+            </svg>
+            <span class="nav-label font-display text-sm font-bold tracking-tight" style="color: var(--hud-white);">锡安匣</span>
+          </div>
+          <button type="button" id="hudPinSidebarBtn" title="固定侧栏"
+            class="nav-label min-w-[28px] min-h-[28px] flex items-center justify-center opacity-70 hover:opacity-100">
+            <iconify-icon icon="lucide:panel-left" class="text-sm"></iconify-icon>
+          </button>
+        </div>
+
+        <!-- Exact 11 Sidebar Items -->
+        <nav id="hudAccordionNav" class="flex-1 overflow-y-auto py-1.5 space-y-0.5">
+          <button type="button" data-mod="overview" class="hud-nav-item active w-full h-9 px-4 flex items-center gap-3 text-xs font-medium">
+            <iconify-icon icon="lucide:radar" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">概览</span>
+          </button>
+          <button type="button" data-mod="cluster" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:network" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">集群</span>
+          </button>
+          <button type="button" data-mod="compute" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:cpu" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">实例</span>
+          </button>
+          <button type="button" data-mod="templates" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:boxes" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">镜像市场</span>
+          </button>
+          <button type="button" data-mod="appstore" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:store" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">应用商店</span>
+          </button>
+          <button type="button" data-mod="gitci" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:git-branch" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">代码与构建</span>
+          </button>
+          <button type="button" data-mod="workers" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:zap" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">边缘函数</span>
+          </button>
+          <button type="button" data-mod="wuyuan" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:route" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">内网穿透</span>
+          </button>
+          <button type="button" data-mod="databases" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:database" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">数据库</span>
+          </button>
+          <button type="button" data-mod="toolbox" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:wrench" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">工具箱</span>
+          </button>
+          <button type="button" data-mod="backup" class="hud-nav-item w-full h-9 px-4 flex items-center gap-3 text-xs font-medium" style="color: var(--hud-dim);">
+            <iconify-icon icon="lucide:shield-check" class="text-base shrink-0"></iconify-icon>
+            <span class="nav-label">备份与通知</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t flex items-center justify-between gap-2" style="border-color: var(--hud-line);">
+        <button type="button" id="hudThemeToggle" class="w-full min-h-[34px] px-2 flex items-center gap-2.5 text-xs font-mono hover:opacity-80">
+          <iconify-icon id="hudThemeIcon" icon="lucide:sun" class="text-base shrink-0"></iconify-icon>
+          <span class="nav-label" id="hudThemeLabel">浅灰模式</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Column 2: Flat Secondary Vertical Menu (Proxmox VE Style, No 3rd-Level Tree) -->
+    <aside id="hudSecondaryCol" class="hidden w-44 md:w-52 shrink-0 h-full border-r flex-col overflow-y-auto select-none z-20"
+      style="background: var(--hud-bg); border-color: var(--hud-line);"></aside>
+
+    <!-- HUD Main Workspace -->
+    <div class="flex-1 min-w-0 h-full flex flex-col overflow-hidden">
+      <header class="h-12 shrink-0 border-b flex items-center justify-between gap-3 px-3 pr-[250px] md:pr-[270px] overflow-x-auto"
+        style="background: var(--hud-panel); border-color: var(--hud-line);">
+        <div id="hudTabsBar" class="flex items-center gap-1 min-w-0 overflow-x-auto"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="hudTaskCenterBtn"
+            class="min-h-[30px] px-2.5 py-1 border text-[11px] font-mono whitespace-nowrap flex items-center gap-1.5"
+            style="border-color: var(--hud-line); color: var(--hud-text); background: var(--hud-panel-2);">
+            <iconify-icon icon="lucide:list-checks" class="text-sm"></iconify-icon>
+            <span>任务中心</span>
+            <span id="hudTaskCenterBadge" class="px-1.5 py-0.5 text-[10px] rounded bg-teal-500/20 text-teal-400 tabular-nums">0</span>
+          </button>
+          <button type="button" id="hudRoleToggleBtn"
+            class="min-h-[30px] px-2.5 py-1 border text-[11px] font-mono whitespace-nowrap"
+            style="border-color: var(--hud-line-strong); color: var(--hud-white); background: var(--hud-panel-2);">
+            超级管理员
+          </button>
+          <button type="button" id="hudHeaderThemeBtn"
+            class="min-h-[30px] px-2.5 py-1 border text-[11px] font-mono whitespace-nowrap flex items-center gap-1.5"
+            style="border-color: var(--hud-line); color: var(--hud-text);">
+            <iconify-icon icon="lucide:contrast" class="text-sm"></iconify-icon>
+            <span id="hudHeaderThemeTxt">纯黑</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="hudModuleViewport" class="flex-1 min-h-0 overflow-hidden relative">
+        <!-- 1. 概览 -->
+        <section id="hud-mod-overview" class="hud-module h-full w-full flex flex-col overflow-y-auto">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 border-b shrink-0" style="background: var(--hud-panel); border-color: var(--hud-line);">
+            <div class="px-3 py-2 border-r" style="border-color: var(--hud-line);">
+              <div class="font-mono text-[10px]" style="color: var(--hud-dim);">CPU</div>
+              <div id="hkpi-cpu" class="font-mono text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--hud-white);">38.4%</div>
+              <div class="halo-kpi-seg mt-1.5"><i id="hseg-cpu" style="width: 38%;"></i></div>
+            </div>
+            <div class="px-3 py-2 border-r" style="border-color: var(--hud-line);">
+              <div class="font-mono text-[10px]" style="color: var(--hud-dim);">内存</div>
+              <div id="hkpi-mem" class="font-mono text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--hud-pink);">24.6/64G</div>
+              <div class="halo-kpi-seg mt-1.5"><i id="hseg-mem" style="width: 39%;"></i></div>
+            </div>
+            <div class="px-3 py-2 border-r" style="border-color: var(--hud-line);">
+              <div class="font-mono text-[10px]" style="color: var(--hud-dim);">负载</div>
+              <div id="hkpi-load" class="font-mono text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--hud-white);">1.42</div>
+              <div class="halo-kpi-seg mt-1.5"><i id="hseg-load" style="width: 46%;"></i></div>
+            </div>
+            <div class="px-3 py-2 border-r" style="border-color: var(--hud-line);">
+              <div class="font-mono text-[10px]" style="color: var(--hud-dim);">硬盘</div>
+              <div id="hkpi-disk" class="font-mono text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--hud-white);">41.2%</div>
+              <div class="halo-kpi-seg mt-1.5"><i id="hseg-disk" style="width: 41%;"></i></div>
+            </div>
+            <div class="px-3 py-2 border-r" style="border-color: var(--hud-line);">
+              <div class="font-mono text-[10px]" style="color: var(--hud-dim);">GPU</div>
+              <div id="hkpi-gpu" class="font-mono text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--hud-teal);">无 GPU</div>
+              <div class="halo-kpi-seg mt-1.5"><i id="hseg-gpu" style="width: 62%;"></i></div>
+            </div>
+            <div class="px-3 py-2 border-r" style="border-color: var(--hud-line);">
+              <div class="font-mono text-[10px]" style="color: var(--hud-dim);">算力实例</div>
+              <div id="hkpi-compute" class="font-mono text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--hud-white);">2 VM / 3 Kiri</div>
+              <div class="halo-kpi-seg mt-1.5"><i id="hseg-compute" style="width: 72%;"></i></div>
+            </div>
+            <div class="px-3 py-2">
+              <div class="font-mono text-[10px]" style="color: var(--hud-dim);">穿透吞吐</div>
+              <div id="hkpi-net" class="font-mono text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--hud-white);">44.2 Mbps</div>
+              <div class="halo-kpi-seg mt-1.5"><i id="hseg-net" style="width: 88%;"></i></div>
+            </div>
+          </div>
+
+          <div id="haloStageWrap" class="halo-stage-wrap scan-on relative w-full min-h-[380px] h-[52vh] shrink-0 border-b" style="border-color: var(--hud-line);">
+            <canvas id="haloStage" class="absolute inset-0 w-full h-full block"></canvas>
+            <div id="haloChk" class="halo-chk">
+              <b id="haloChkK" class="block font-mono text-[9px] tracking-wider uppercase" style="color: var(--hud-dim);">算力负载</b>
+              <span id="haloChkV" class="font-mono text-xs font-bold tabular-nums whitespace-nowrap" style="color: var(--hud-white);">实时遥测</span>
+            </div>
+            <div class="absolute top-3 right-3 z-10 flex items-center gap-2">
+              <button type="button" id="haloTunerToggle"
+                class="min-h-[30px] px-2.5 py-1 font-mono text-[10px] border"
+                style="background: var(--hud-panel); border-color: var(--hud-line-strong); color: var(--hud-white);">
+                ◱ 调参台
+              </button>
+            </div>
+            <div class="absolute right-4 bottom-3 z-10 text-right pointer-events-none">
+              <div class="font-mono text-xs font-extrabold tabular-nums" style="color: var(--hud-white);">HALOFLUX · HK-2053</div>
+              <div class="font-mono text-[10px] tabular-nums mt-0.5" style="color: var(--hud-dim);">127.0.0.1:19527 · 实时遥测</div>
+            </div>
+            <div id="haloTunerDrawer" class="hidden absolute top-12 right-3 z-20 w-72 max-h-[82%] overflow-y-auto p-3 border shadow-2xl font-mono text-[11px]"
+              style="background: var(--hud-panel); border-color: var(--hud-line-strong); color: var(--hud-text);">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b" style="border-color: var(--hud-line);">
+                <span class="font-bold" style="color: var(--hud-white);">光环引擎参数</span>
+                <button type="button" id="haloTunerClose" class="px-1.5 py-0.5 border text-[10px]" style="border-color: var(--hud-line);">关闭</button>
+              </div>
+              <div id="haloTunerControls" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Circular Progress Rings -->
+          <div class="px-4 py-4 border-b shrink-0" style="background: var(--hud-bg); border-color: var(--hud-line);">
+            <div id="hudRingsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+          </div>
+
+          <!-- Haloflux Bottom Telemetry Panels -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2.5 p-3" style="background: var(--hud-bg);">
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">实时事件流</h3>
+              <div id="haloFeed" class="flex-1 min-h-0 flex flex-col justify-end font-mono text-[10px] leading-[1.45] overflow-hidden"></div>
+            </div>
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">网关包流场</h3>
+              <canvas id="haloAdv" class="w-full flex-1 min-h-0 block"></canvas>
+            </div>
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">指令缓冲区</h3>
+              <div id="haloCode" class="flex-1 min-h-0 font-mono text-[10px] leading-[1.45] overflow-hidden flex flex-col justify-end"></div>
+            </div>
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">磁盘活跃矩阵</h3>
+              <canvas id="haloDiff" class="w-full flex-1 min-h-0 block"></canvas>
+            </div>
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">构建路由</h3>
+              <div id="haloRoutes" class="grid grid-cols-4 gap-1 font-mono text-[9px] items-center"></div>
+            </div>
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">资源波形</h3>
+              <canvas id="haloVal" class="w-full flex-1 min-h-0 block"></canvas>
+            </div>
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">算力队列</h3>
+              <div id="haloAgents" class="grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[9px]"></div>
+            </div>
+            <div class="halo-panel-card hud-reticle">
+              <h3 class="font-mono text-[10px] font-extrabold mb-1" style="color: var(--hud-white);">区块索引</h3>
+              <canvas id="haloIdx" class="w-full flex-1 min-h-0 block"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="hud-mod-cluster" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-compute" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-templates" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-appstore" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-gitci" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-workers" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-wuyuan" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-databases" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-toolbox" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+        <section id="hud-mod-backup" class="hud-module hidden h-full w-full overflow-y-auto p-5 space-y-5"></section>
+      </div>
+      <!-- Per-Task Live Progress Stack & Task Center Modal -->
+      <div id="asyncTaskCenterStack" class="fixed bottom-4 right-4 z-[80] flex flex-col gap-2.5 w-[420px] max-w-[92vw] pointer-events-none"></div>
+      <div id="taskCenterModal" class="hidden fixed inset-0 z-[95] bg-black/70 flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl border shadow-2xl font-mono text-xs flex flex-col max-h-[82vh]"
+          style="background: var(--hud-panel); border-color: var(--hud-line-strong); color: var(--hud-text);">
+          <div class="px-4 py-2.5 border-b flex items-center justify-between" style="border-color: var(--hud-line);">
+            <div class="font-bold text-sm" style="color: var(--hud-white);">任务中心 (Asia/Shanghai UTC+8)</div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="taskCenterClearDoneBtn" class="px-2 py-1 border text-[11px]" style="border-color: var(--hud-line);">清理已完成</button>
+              <button type="button" id="taskCenterCloseBtn" class="px-2.5 py-1 border text-[11px]" style="border-color: var(--hud-line-strong); color: var(--hud-white);">关闭</button>
+            </div>
+          </div>
+          <div id="taskCenterModalBody" class="p-4 overflow-y-auto space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       VIEW 3: 移动版 (XIAOMI HYPEROS & CIRNO / LIQUID GLASS DOCK)
+       =================================================================== -->
+  <div id="view-mobile" class="hidden-view min-h-screen bg-[#F6F7F9] text-[#111827] pb-28">
+    <header class="sticky top-0 z-30 h-14 bg-[#F6F7F9]/90 backdrop-blur-md px-5 pr-[230px] flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="./logo.webp"
+             onerror="if(!this.dataset.f){this.dataset.f='1';this.src='./logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-block';}"
+             alt="CyanBox" class="logo-dark-ink w-6 h-6 object-contain shrink-0" />
+        <svg style="display:none" class="w-6 h-6 text-black shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" /><path d="M12 22V12M12 12L21 7M12 12L3 7" />
+        </svg>
+        <span class="font-display text-base font-bold text-black truncate">锡安匣</span>
+      </div>
+    </header>
+
+    <div id="mobBody" class="max-w-3xl mx-auto px-4 pt-2 space-y-3.5"></div>
+
+    <!-- Floating Pill Liquid Glass Dock (4 Tabs: 概览, 实例, 运维, 设置) -->
+    <nav id="liquidDockNav" aria-label="移动版导航"
+      class="fixed bottom-4 inset-x-4 max-w-md mx-auto z-40 h-16 rounded-full liquid-dock-shell overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing">
+      <!-- Interactive Liquid-Glass Droplet Lens -->
+      <div id="liquidGlassLens" class="liquid-lens absolute top-1.5 bottom-1.5 left-1.5 rounded-full pointer-events-none z-10" style="width: calc((100% - 12px) / 4);"></div>
+      <div class="relative z-20 h-full grid grid-cols-4 items-center px-1.5 pointer-events-none">
+        <button type="button" data-mob-tab="overview" class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[#1677FF]">
+          <iconify-icon icon="lucide:layout-grid" class="text-lg"></iconify-icon>
+          <span class="text-[11px] font-bold whitespace-nowrap">概览</span>
+        </button>
+        <button type="button" data-mob-tab="instances" class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-zinc-600">
+          <iconify-icon icon="lucide:server" class="text-lg"></iconify-icon>
+          <span class="text-[11px] font-bold whitespace-nowrap">实例</span>
+        </button>
+        <button type="button" data-mob-tab="ops" class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-zinc-600">
+          <iconify-icon icon="lucide:terminal-square" class="text-lg"></iconify-icon>
+          <span class="text-[11px] font-bold whitespace-nowrap">运维</span>
+        </button>
+        <button type="button" data-mob-tab="settings" class="mob-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-zinc-600">
+          <iconify-icon icon="lucide:sliders-horizontal" class="text-lg"></iconify-icon>
+          <span class="text-[11px] font-bold whitespace-nowrap">设置</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <script src="./js/01-core.js"></script>
+  <script src="./js/02-hero.js"></script>
+  <script src="./js/03-storefront.js"></script>
+  <script src="./js/04-halo.js"></script>
+  <script src="./js/05-hud-shell.js"></script>
+  <script src="./js/06-cluster.js"></script>
+  <script src="./js/07-instances.js"></script>
+  <script src="./js/08-apps-dev.js"></script>
+  <script src="./js/09-ops-gateway.js"></script>
+  <script src="./js/10-mobile.js"></script>
+</body>
+</html>

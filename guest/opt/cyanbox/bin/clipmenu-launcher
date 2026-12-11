@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -u
+IMG_DIR="${XDG_RUNTIME_DIR:-/tmp}/clipimg"
+INDEX="$IMG_DIR/index.tsv"
+
+# 清理失效索引
+if [ -f "$INDEX" ]; then
+  TMP_IDX="$INDEX.tmp"
+  : > "$TMP_IDX"
+  while IFS=$'\t' read -r fname label; do
+    [ -f "$IMG_DIR/$fname" ] && printf "%s\t%s\n" "$fname" "$label" >> "$TMP_IDX"
+  done < "$INDEX"
+  mv -f "$TMP_IDX" "$INDEX"
+fi
+
+IMG_COUNT=0
+[ -s "$INDEX" ] && IMG_COUNT=$(wc -l < "$INDEX")
+IMG_ENTRY="[图片历史 (${IMG_COUNT}张)]"
+
+# 将 [图片历史] 注入到原生 clipmenu 文本列表最顶部，再交给原生 dmenu
+CHOICE=$(
+  {
+    [ "$IMG_COUNT" -gt 0 ] && printf "%s\n" "$IMG_ENTRY"
+    cat
+  } | /usr/local/bin/dmenu "$@"
+)
+
+[ -z "${CHOICE:-}" ] && exit 0
+
+if [ "$IMG_COUNT" -gt 0 ] && [ "$CHOICE" = "$IMG_ENTRY" ]; then
+  # 用户选择了进入图片历史：弹出图片列表
+  IMG_CHOICE=$(tac "$INDEX" | cut -f2 | /usr/local/bin/dmenu -p "Image:" -l 15)
+  if [ -n "${IMG_CHOICE:-}" ]; then
+    FNAME=$(awk -F"\t" -v lbl="$IMG_CHOICE" "\$2 == lbl {print \$1; exit}" "$INDEX")
+    if [ -n "$FNAME" ] && [ -f "$IMG_DIR/$FNAME" ]; then
+      echo $(( $(date +%s) + 3 )) > "$IMG_DIR/.mute_until"
+      xclip -selection clipboard -t image/png -i "$IMG_DIR/$FNAME"
+    fi
+  fi
+  # 退出码 10 通知外层 clipmenu-img 图片已由拦截器接管，不再回写文本
+  exit 10
+else
+  # 用户选择了普通文本：原样透传给原生 clipmenu 处理
+  printf "%s\n" "$CHOICE"
+fi

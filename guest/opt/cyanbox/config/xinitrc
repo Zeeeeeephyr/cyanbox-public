@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# ~/.xinitrc - 启动 dwm-session.sh（确保脚本可执行）
+# 可在此处启动后台程序，例如：xrdb ~/.Xresources &
+
+exec /usr/local/bin/dwm-session.sh

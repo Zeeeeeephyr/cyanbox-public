@@ -1,0 +1,64 @@
+#!/bin/sh
+set -eu
+case "$1" in
+  chromium|kiosk|dwm|xfce)
+    id -u box >/dev/null 2>&1 || useradd -m -u 1000 -s /bin/sh box
+    rm -f /etc/ssh/ssh_host_*
+    mkdir -p /home/box/.config/picom /home/box/.config/rofi/styles /home/box/.config/sxhkd /home/box/.local/bin
+    if [ "$1" = "dwm" ] && [ -d /opt/cyanbox/bin ]; then
+      cp -f /opt/cyanbox/bin/* /usr/local/bin/ 2>/dev/null || true
+      chmod +x /usr/local/bin/* 2>/dev/null || true
+      [ -f /opt/cyanbox/config/xinitrc ] && cp -f /opt/cyanbox/config/xinitrc /home/box/.xinitrc
+      [ -f /opt/cyanbox/config/picom/picom.conf ] && cp -f /opt/cyanbox/config/picom/picom.conf /home/box/.config/picom/picom.conf
+      [ -f /opt/cyanbox/config/rofi/dmenu-2.rasi ] && cp -f /opt/cyanbox/config/rofi/dmenu-2.rasi /home/box/.config/rofi/styles/dmenu-2.rasi
+      [ -f /opt/cyanbox/config/sxhkd/sxhkdrc ] && cp -f /opt/cyanbox/config/sxhkd/sxhkdrc /home/box/.config/sxhkd/sxhkdrc
+    fi
+    if [ "$1" = "xfce" ]; then
+      /usr/local/bin/cyan-install-winxp || true
+    fi
+    fc-cache -fv >/dev/null 2>&1 || true
+    chown -R box:box /home/box
+    ;;
+  go)
+    if [ -f /srv/app.go ]; then
+      (cd /srv && go build -o /srv/web /srv/app.go)
+    fi
+    ;;
+  dev-android)
+    mkdir -p /opt/android-sdk/cmdline-tools /opt/flutter
+    if [ ! -d /opt/android-sdk/cmdline-tools/latest ]; then
+      curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip \
+        && unzip -q /tmp/cmdtools.zip -d /opt/android-sdk/cmdline-tools \
+        && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest \
+        && rm -f /tmp/cmdtools.zip || true
+      yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/opt/android-sdk \
+        "platform-tools" "build-tools;34.0.0" "build-tools;35.0.0" "build-tools;36.0.0" "platforms;android-34" "platforms;android-36" || true
+    fi
+    if [ ! -x /opt/flutter/bin/flutter ]; then
+      git clone --depth 1 -b stable https://github.com/flutter/flutter.git /opt/flutter || true
+    fi
+    ;;
+  honeypot)
+    arch="$(uname -m)"
+    case "$arch" in
+      aarch64|arm64) b_arch="arm64" ;;
+      *) b_arch="x86_64" ;;
+    esac
+    if [ ! -x /usr/local/bin/beelzebub ]; then
+      curl -fsSL "https://github.com/mariocandela/beelzebub/releases/latest/download/beelzebub_Linux_${b_arch}.tar.gz" -o /tmp/beelzebub.tgz \
+        && tar -xzf /tmp/beelzebub.tgz -C /usr/local/bin beelzebub \
+        && chmod +x /usr/local/bin/beelzebub \
+        && rm -f /tmp/beelzebub.tgz || true
+    fi
+    cat >/usr/local/bin/cyan-honeypot <<'EOF'
+#!/bin/sh
+set -eu
+endlessh -p 2222 &
+if [ -x /usr/local/bin/beelzebub ]; then
+  exec /usr/local/bin/beelzebub
+fi
+wait
+EOF
+    chmod +x /usr/local/bin/cyan-honeypot
+    ;;
+esac

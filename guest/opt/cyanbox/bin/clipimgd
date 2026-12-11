@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -u
+IMG_DIR="${XDG_RUNTIME_DIR:-/tmp}/clipimg"
+mkdir -p "$IMG_DIR"
+LAST_HASH=""
+
+while sleep 0.6; do
+  if [ -f "$IMG_DIR/.mute_until" ]; then
+    MUTE_END=$(cat "$IMG_DIR/.mute_until" 2>/dev/null || echo 0)
+    NOW=$(date +%s)
+    if [ "$NOW" -lt "$MUTE_END" ]; then
+      continue
+    else
+      rm -f "$IMG_DIR/.mute_until"
+    fi
+  fi
+
+  TARGETS=$(xclip -o -selection clipboard -t TARGETS 2>/dev/null || true)
+  if printf "%s\n" "$TARGETS" | grep -qx "image/png"; then
+    sleep 0.25
+    TMP_PNG="$IMG_DIR/.tmp.png"
+    if xclip -o -selection clipboard -t image/png > "$TMP_PNG" 2>/dev/null && [ -s "$TMP_PNG" ]; then
+      CUR_HASH=$(sha256sum "$TMP_PNG" | awk "{print \$1}")
+      if [ "$CUR_HASH" != "$LAST_HASH" ]; then
+        LAST_HASH="$CUR_HASH"
+        SHORT_H="${CUR_HASH:0:12}"
+        OLD_FILE=$(ls -1 "$IMG_DIR"/*_"$SHORT_H".png 2>/dev/null | head -n 1 || true)
+
+        if [ -n "$OLD_FILE" ]; then
+          # 同一张图已存在：保持原始时间戳与原有排列顺序完全不动
+          rm -f "$TMP_PNG"
+        else
+          # 全新图片：追加记录首次截取的原始时间
+          TS=$(date +%H:%M:%S)
+          SIZE=$(du -h "$TMP_PNG" | awk "{print \$1}")
+          FNAME="$(date +%s)_${SHORT_H}.png"
+          mv -f "$TMP_PNG" "$IMG_DIR/$FNAME"
+          printf "%s\t[IMG %s | %s]\n" "$FNAME" "$TS" "$SIZE" >> "$IMG_DIR/index.tsv"
+          ls -1t "$IMG_DIR"/*.png 2>/dev/null | tail -n +21 | xargs -r rm -f
+        fi
+      else
+        rm -f "$TMP_PNG"
+      fi
+    fi
+  fi
+done

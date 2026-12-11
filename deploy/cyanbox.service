@@ -1,0 +1,14 @@
+[Unit]
+Description=CyanBox (锡安匣 · 波波云) Self-Hosted Control Plane
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/cyanbox/cyanbox.env
+ExecStart=/usr/local/bin/cyanbox
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

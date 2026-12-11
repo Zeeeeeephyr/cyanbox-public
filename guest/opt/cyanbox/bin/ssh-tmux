@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec st -t "SSH-Workspace" -e /usr/local/bin/ssh-tmux-session

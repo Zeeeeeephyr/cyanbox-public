@@ -1,0 +1,1972 @@
+{
+  "systemd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "Linux 初始化与系统服务管理器 (PID 1)，终止会导致系统崩溃。"
+  },
+  "init": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "Linux 根进程，负责拉起和回收所有用户态进程。"
+  },
+  "kthreadd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "Linux 内核线程管理器，负责创建所有内核工作线程。"
+  },
+  "ksoftirqd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "内核软中断守护线程，处理网卡与磁盘异步中断。"
+  },
+  "kworker": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "内核工作队列线程，执行硬件驱动与文件系统延迟任务。"
+  },
+  "kswapd0": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "内核内存页面回收线程，内存紧张时负责换页释放空间。"
+  },
+  "migration": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "内核 CPU 任务迁移线程，保持多核负载均衡。"
+  },
+  "rcu_sched": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "内核 RCU 读-拷贝-更新同步机制核心线程。"
+  },
+  "systemd-journald": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "系统日志收集守护进程，记录内核与服务日志。"
+  },
+  "systemd-udevd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "硬件设备热插拔与 /dev 设备节点管理服务。"
+  },
+  "systemd-logind": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "用户登录会话与电源管理守护进程。"
+  },
+  "dbus-daemon": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "系统进程间消息总线服务，桌面与服务通信依赖它。"
+  },
+  "sshd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "OpenSSH 远程登录服务端，结束会断开全部 SSH 连接。"
+  },
+  "NetworkManager": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "桌面与服务器网络接口自动管理守护进程。"
+  },
+  "systemd-networkd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "轻量级系统网络接口配置守护服务。"
+  },
+  "systemd-resolved": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "本机 DNS 解析与缓存守护服务。"
+  },
+  "chronyd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "高精度 NTP 系统时间同步服务。"
+  },
+  "ntpd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "传统网络时间协议同步守护进程。"
+  },
+  "rsyslogd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "系统日志转发与落盘守护服务。"
+  },
+  "auditd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "Linux 内核安全审计事件记录守护进程。"
+  },
+  "polkitd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "系统权限策略授权服务，控制普通用户的特权操作。"
+  },
+  "agetty": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "虚拟终端串口登录提示进程。"
+  },
+  "login": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "本地终端用户登录验证进程。"
+  },
+  "irqbalance": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "多核处理器硬件中断负载均衡守护服务。"
+  },
+  "thermald": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "Intel CPU 温控与动态降频保护服务。"
+  },
+  "acpid": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "ACPI 电源按键与休眠事件守护进程。"
+  },
+  "lvmetad": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "LVM 逻辑卷元数据缓存守护服务。"
+  },
+  "multipathd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "多路径存储设备管理守护进程。"
+  },
+  "iscsid": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "iSCSI 网络块存储客户端守护服务。"
+  },
+  "systemd-timesyncd": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "轻量 SNTP 系统时间同步客户端。"
+  },
+  "cyanbox": {
+    "os": "both",
+    "level": "service",
+    "desc": "锡安匣控制平面主进程：统筹实例调度、网关、编排与 API 服务。"
+  },
+  "cyanbox.exe": {
+    "os": "both",
+    "level": "service",
+    "desc": "锡安匣 Windows 主控服务进程。"
+  },
+  "commons": {
+    "os": "both",
+    "level": "service",
+    "desc": "无垣单网关守护进程 (127.0.0.1:19527)：负责公网穿透与访问策略。"
+  },
+  "commons.exe": {
+    "os": "both",
+    "level": "service",
+    "desc": "无垣网关 Windows 守护进程。"
+  },
+  "caddy": {
+    "os": "both",
+    "level": "service",
+    "desc": "无垣内置 HTTPS 反向代理网关与自动证书签发服务。"
+  },
+  "cloudflared": {
+    "os": "both",
+    "level": "service",
+    "desc": "Cloudflare Tunnel 内网穿透客户端守护进程。"
+  },
+  "tinyauth": {
+    "os": "both",
+    "level": "service",
+    "desc": "无垣统一身份认证门户服务，拦截未授权网页访问。"
+  },
+  "komodo-core": {
+    "os": "both",
+    "level": "service",
+    "desc": "内建 Komodo 编排核心服务：调度堆栈、构建与资源同步。"
+  },
+  "periphery": {
+    "os": "both",
+    "level": "service",
+    "desc": "Komodo 集群探针代理：执行本机编排命令与硬件状态采集。"
+  },
+  "ferretdb": {
+    "os": "both",
+    "level": "service",
+    "desc": "内建 MongoDB 协议兼容适配器，将编排数据落盘至本地数据库。"
+  },
+  "firecracker": {
+    "os": "both",
+    "level": "service",
+    "desc": "MicroVM 微虚机隔离引擎：提供硬件级独立内核沙盒。"
+  },
+  "cloud-hypervisor": {
+    "os": "both",
+    "level": "service",
+    "desc": "轻量级 Rust KVM 虚拟机监控器。"
+  },
+  "qemu-system-x86_64": {
+    "os": "both",
+    "level": "service",
+    "desc": "QEMU 全虚拟化运行进程，承载嵌套或兼容型虚拟机。"
+  },
+  "libkrun": {
+    "os": "both",
+    "level": "service",
+    "desc": "轻量 KVM/HVF 微虚机运行库进程。"
+  },
+  "kiri-daemon": {
+    "os": "both",
+    "level": "service",
+    "desc": "Kiri 轻量容器引擎守护进程。"
+  },
+  "dockerd": {
+    "os": "both",
+    "level": "service",
+    "desc": "Docker 容器引擎主守护进程，管理镜像、网络与容器生命周期。"
+  },
+  "containerd": {
+    "os": "both",
+    "level": "service",
+    "desc": "OCI 容器核心运行时守护进程，负责拉取镜像与管理容器进程。"
+  },
+  "containerd-shim-runc-v2": {
+    "os": "both",
+    "level": "service",
+    "desc": "单个容器的隔离垫片进程，承载容器标准输入输出。"
+  },
+  "runc": {
+    "os": "both",
+    "level": "service",
+    "desc": "OCI 容器底层隔离启动器。"
+  },
+  "podman": {
+    "os": "both",
+    "level": "service",
+    "desc": "无守护进程 OCI 容器运行工具。"
+  },
+  "conmon": {
+    "os": "both",
+    "level": "service",
+    "desc": "容器控制台输出与退出码监控进程。"
+  },
+  "docker-proxy": {
+    "os": "both",
+    "level": "service",
+    "desc": "Docker 用户态端口映射转发进程。"
+  },
+  "sftpgo": {
+    "os": "both",
+    "level": "service",
+    "desc": "CyanBox 双向文件传输与 SFTP/WebDAV 管理服务。"
+  },
+  "dufs": {
+    "os": "both",
+    "level": "service",
+    "desc": "轻量级静态文件与容器卷 HTTP 文件服务。"
+  },
+  "whodb": {
+    "os": "both",
+    "level": "service",
+    "desc": "WhoDB 可视化多引擎数据库管理 Web 服务。"
+  },
+  "soft-serve": {
+    "os": "both",
+    "level": "service",
+    "desc": "内建私有 Git 仓库服务端，支持 SSH 推送与提交触发。"
+  },
+  "gogs": {
+    "os": "both",
+    "level": "service",
+    "desc": "轻量级私有 Git 代码托管 Web 服务。"
+  },
+  "workerd": {
+    "os": "both",
+    "level": "service",
+    "desc": "Cloudflare V8 边缘计算 Worker 与 Pages 本地运行时。"
+  },
+  "ttyd": {
+    "os": "both",
+    "level": "service",
+    "desc": "Web 终端桥接服务，提供浏览器 SSH 与 ZMODEM 传输。"
+  },
+  "act": {
+    "os": "both",
+    "level": "service",
+    "desc": "本地 GitHub Actions CI/CD 工作流执行器。"
+  },
+  "ntfy": {
+    "os": "both",
+    "level": "service",
+    "desc": "轻量级自托管移动端/桌面端事件推送服务。"
+  },
+  "clamd": {
+    "os": "both",
+    "level": "service",
+    "desc": "ClamAV 病毒查杀常驻引擎，实时监测恶意文件。"
+  },
+  "clamscan": {
+    "os": "both",
+    "level": "service",
+    "desc": "ClamAV 按需磁盘病毒扫描进程。"
+  },
+  "freshclam": {
+    "os": "both",
+    "level": "service",
+    "desc": "ClamAV 病毒特征库自动更新服务。"
+  },
+  "nginx": {
+    "os": "linux",
+    "level": "service",
+    "desc": "高性能 HTTP 反向代理与静态网页服务器。"
+  },
+  "apache2": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Apache HTTP 网页服务端主进程。"
+  },
+  "httpd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "RHEL/CentOS 系 Apache HTTP 网页服务器。"
+  },
+  "haproxy": {
+    "os": "linux",
+    "level": "service",
+    "desc": "高可用 TCP/HTTP 负载均衡代理服务。"
+  },
+  "envoy": {
+    "os": "linux",
+    "level": "service",
+    "desc": "云原生现代七层服务网格代理。"
+  },
+  "traefik": {
+    "os": "linux",
+    "level": "service",
+    "desc": "自动化容器服务发现反向代理网关。"
+  },
+  "postgres": {
+    "os": "linux",
+    "level": "service",
+    "desc": "PostgreSQL 关系型数据库服务主进程。"
+  },
+  "mysqld": {
+    "os": "linux",
+    "level": "service",
+    "desc": "MySQL 关系型数据库服务守护进程。"
+  },
+  "mariadbd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "MariaDB 关系型数据库服务主进程。"
+  },
+  "redis-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Redis 内存键值缓存与消息队列服务。"
+  },
+  "valkey-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Valkey 开源高性能内存键值数据库。"
+  },
+  "mongod": {
+    "os": "linux",
+    "level": "service",
+    "desc": "MongoDB 文档数据库服务进程。"
+  },
+  "sqlite3": {
+    "os": "linux",
+    "level": "service",
+    "desc": "SQLite 嵌入式本地数据库工具进程。"
+  },
+  "clickhouse-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "ClickHouse 列式实时分析数据库服务。"
+  },
+  "etcd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "分布式高可用键值配置存储服务。"
+  },
+  "consul": {
+    "os": "linux",
+    "level": "service",
+    "desc": "服务发现与分布式配置中心进程。"
+  },
+  "minio": {
+    "os": "linux",
+    "level": "service",
+    "desc": "S3 兼容开源对象存储服务端。"
+  },
+  "rustfs": {
+    "os": "linux",
+    "level": "service",
+    "desc": "高性能 Rust S3 对象存储服务端。"
+  },
+  "prometheus": {
+    "os": "linux",
+    "level": "service",
+    "desc": "时序指标采集与告警监控引擎。"
+  },
+  "grafana-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "监控指标可视化仪表盘 Web 服务。"
+  },
+  "node_exporter": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux 主机硬件与内核指标采集探针。"
+  },
+  "cadvisor": {
+    "os": "linux",
+    "level": "service",
+    "desc": "容器资源使用率实时采集服务。"
+  },
+  "loki": {
+    "os": "linux",
+    "level": "service",
+    "desc": "轻量级日志聚合检索服务端。"
+  },
+  "promtail": {
+    "os": "linux",
+    "level": "service",
+    "desc": "日志采集并推送至 Loki 的代理进程。"
+  },
+  "vector": {
+    "os": "linux",
+    "level": "service",
+    "desc": "高性能可观测性日志与指标路由代理。"
+  },
+  "fluent-bit": {
+    "os": "linux",
+    "level": "service",
+    "desc": "超轻量日志采集与转发代理。"
+  },
+  "rabbitmq-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "RabbitMQ AMQP 消息队列服务端。"
+  },
+  "nats-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "NATS 高速轻量分布式消息总线。"
+  },
+  "mosquitto": {
+    "os": "linux",
+    "level": "service",
+    "desc": "轻量级 MQTT 物联网消息代理服务。"
+  },
+  "postfix": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Postfix SMTP 邮件传输代理服务。"
+  },
+  "dovecot": {
+    "os": "linux",
+    "level": "service",
+    "desc": "IMAP/POP3 邮件收取服务守护进程。"
+  },
+  "cron": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux 定时任务调度守护进程。"
+  },
+  "crond": {
+    "os": "linux",
+    "level": "service",
+    "desc": "RHEL 系定时任务调度守护进程。"
+  },
+  "atd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "一次性延迟命令队列执行守护进程。"
+  },
+  "snapd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Ubuntu Snap 软件包管理后台服务。"
+  },
+  "packagekitd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "桌面软件包跨发行版安装管理服务。"
+  },
+  "unattended-upgrades": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Debian/Ubuntu 自动安全补丁更新进程。"
+  },
+  "apt-get": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Debian/Ubuntu 软件包安装与更新工具。"
+  },
+  "dpkg": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Debian 底层 `.deb` 软件包安装器。"
+  },
+  "fail2ban-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "防暴力破解自动封禁 IP 安全守护服务。"
+  },
+  "ufw": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Ubuntu 简易防火墙管理接口。"
+  },
+  "firewalld": {
+    "os": "linux",
+    "level": "service",
+    "desc": "动态防火墙规则管理守护进程。"
+  },
+  "nftables": {
+    "os": "linux",
+    "level": "service",
+    "desc": "现代 Linux 内核包过滤防火墙工具。"
+  },
+  "iptables": {
+    "os": "linux",
+    "level": "service",
+    "desc": "传统 Linux 防火墙规则配置工具。"
+  },
+  "wg-quick": {
+    "os": "linux",
+    "level": "service",
+    "desc": "WireGuard VPN 隧道管理脚本。"
+  },
+  "tailscaled": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Tailscale 零配置组网加密隧道守护进程。"
+  },
+  "zerotier-one": {
+    "os": "linux",
+    "level": "service",
+    "desc": "ZeroTier 虚拟局域网组网客户端守护进程。"
+  },
+  "openvpn": {
+    "os": "linux",
+    "level": "service",
+    "desc": "OpenVPN 加密虚拟专网隧道进程。"
+  },
+  "tor": {
+    "os": "linux",
+    "level": "service",
+    "desc": "洋葱路由匿名网络代理守护进程。"
+  },
+  "privoxy": {
+    "os": "linux",
+    "level": "service",
+    "desc": "非缓存隐私过滤 HTTP 代理服务。"
+  },
+  "squid": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Squid HTTP 缓存与访问控制代理服务。"
+  },
+  "dnsmasq": {
+    "os": "linux",
+    "level": "service",
+    "desc": "轻量级局域网 DNS 缓存与 DHCP 服务器。"
+  },
+  "coredns": {
+    "os": "linux",
+    "level": "service",
+    "desc": "云原生插件化 DNS 解析服务器。"
+  },
+  "unbound": {
+    "os": "linux",
+    "level": "service",
+    "desc": "支持 DNSSEC 的验证型递归 DNS 服务。"
+  },
+  "smbd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Samba Windows 局域网文件共享服务。"
+  },
+  "nmbd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Samba NetBIOS 局域网主机名称解析服务。"
+  },
+  "nfsd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux NFS 网络文件系统内核服务。"
+  },
+  "rpcbind": {
+    "os": "linux",
+    "level": "service",
+    "desc": "NFS/RPC 服务端口映射守护进程。"
+  },
+  "vsftpd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "安全轻量级 FTP 文件传输服务器。"
+  },
+  "Xvnc": {
+    "os": "linux",
+    "level": "service",
+    "desc": "TigerVNC 虚拟桌面图形显示服务器。"
+  },
+  "Xorg": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux X11 图形显示服务器主进程。"
+  },
+  "Xwayland": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Wayland 会话下兼容 X11 应用的桥接显示服务。"
+  },
+  "websockify": {
+    "os": "linux",
+    "level": "service",
+    "desc": "将本地 VNC TCP 端口转换为 WebSocket 供浏览器连接。"
+  },
+  "dwm": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Suckless 极简平铺式 X11 窗口管理器。"
+  },
+  "st": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Suckless 轻量级高速终端模拟器。"
+  },
+  "slock": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Suckless 极简 X11 锁屏程序。"
+  },
+  "picom": {
+    "os": "linux",
+    "level": "service",
+    "desc": "X11 桌面窗口透明与阴影合成器。"
+  },
+  "dunst": {
+    "os": "linux",
+    "level": "service",
+    "desc": "轻量级 X11 桌面弹窗通知守护进程。"
+  },
+  "sxhkd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "X11 全局快捷键监听守护进程。"
+  },
+  "xfce4-session": {
+    "os": "linux",
+    "level": "service",
+    "desc": "XFCE 桌面环境会话管理器。"
+  },
+  "xfwm4": {
+    "os": "linux",
+    "level": "service",
+    "desc": "XFCE 桌面窗口管理器。"
+  },
+  "xfce4-panel": {
+    "os": "linux",
+    "level": "service",
+    "desc": "XFCE 桌面任务栏与开始菜单面板进程。"
+  },
+  "xfdesktop": {
+    "os": "linux",
+    "level": "service",
+    "desc": "XFCE 桌面图标与壁纸管理器。"
+  },
+  "pulseaudio": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux 桌面音频混音守护服务。"
+  },
+  "pipewire": {
+    "os": "linux",
+    "level": "service",
+    "desc": "现代 Linux 音视频流与桌面录屏共享服务。"
+  },
+  "wireplumber": {
+    "os": "linux",
+    "level": "service",
+    "desc": "PipeWire 音视频会话策略管理器。"
+  },
+  "cupsd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "CUPS 打印机队列管理守护进程。"
+  },
+  "bluetoothd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "BlueZ 蓝牙硬件设备管理守护进程。"
+  },
+  "avahi-daemon": {
+    "os": "linux",
+    "level": "service",
+    "desc": "mDNS / Bonjour 局域网零配置服务发现进程。"
+  },
+  "smartd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "硬盘 S.M.A.R.T. 健康状态监测与预警服务。"
+  },
+  "mdadm": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux 软件 RAID 阵列监控守护进程。"
+  },
+  "zfs-zed": {
+    "os": "linux",
+    "level": "service",
+    "desc": "ZFS 文件系统事件与故障监控守护进程。"
+  },
+  "virtlogd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "libvirt 虚拟机串口日志守护进程。"
+  },
+  "libvirtd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "KVM/QEMU 虚拟化平台管理守护进程。"
+  },
+  "multipassd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Ubuntu 轻量虚拟机管理守护进程。"
+  },
+  "incusd": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Incus 容器与系统虚拟机管理守护进程。"
+  },
+  "lxcfs": {
+    "os": "linux",
+    "level": "service",
+    "desc": "为容器提供隔离化 `/proc` 资源视图的文件系统服务。"
+  },
+  "supervisord": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Python 进程守护与自动重启管理器。"
+  },
+  "pm2": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Node.js 应用集群与进程守护管理器。"
+  },
+  "gunicorn": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Python WSGI 多进程并发 Web 应用服务器。"
+  },
+  "uvicorn": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Python ASGI 高性能异步 Web 服务器。"
+  },
+  "php-fpm": {
+    "os": "linux",
+    "level": "service",
+    "desc": "PHP FastCGI 进程池管理器。"
+  },
+  "node": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Node.js JavaScript 运行时进程。"
+  },
+  "deno": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Deno 安全 TypeScript/JavaScript 运行时。"
+  },
+  "bun": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Bun 高速 JavaScript 一体化运行时。"
+  },
+  "python3": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Python 3 脚本与服务解释器进程。"
+  },
+  "java": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Java 虚拟机 (JVM) 运行进程。"
+  },
+  "cargo": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Rust 包管理器与构建工具。"
+  },
+  "rustc": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Rust 编译器进程。"
+  },
+  "go": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Go 语言编译与运行工具。"
+  },
+  "gcc": {
+    "os": "linux",
+    "level": "service",
+    "desc": "GNU C 语言编译器。"
+  },
+  "clang": {
+    "os": "linux",
+    "level": "service",
+    "desc": "LLVM C/C++ 编译器。"
+  },
+  "make": {
+    "os": "linux",
+    "level": "service",
+    "desc": "自动化源码编译构建工具。"
+  },
+  "cmake": {
+    "os": "linux",
+    "level": "service",
+    "desc": "跨平台 C/C++ 构建配置生成器。"
+  },
+  "git": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Git 分布式版本控制客户端进程。"
+  },
+  "adb": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Android 调试桥服务端，用于控制 ReDroid 云手机。"
+  },
+  "scrcpy": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Android 高清低延迟屏幕投屏与控制客户端。"
+  },
+  "mitmproxy": {
+    "os": "linux",
+    "level": "service",
+    "desc": "HTTP/HTTPS 交互式安全抓包审计代理。"
+  },
+  "suricata": {
+    "os": "linux",
+    "level": "service",
+    "desc": "高性能网络入侵检测与流量分析引擎。"
+  },
+  "tcpdump": {
+    "os": "linux",
+    "level": "service",
+    "desc": "命令行网络数据包捕获分析工具。"
+  },
+  "tshark": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Wireshark 命令行网络协议深度解析工具。"
+  },
+  "nmap": {
+    "os": "linux",
+    "level": "service",
+    "desc": "网络端口扫描与主机资产探测工具。"
+  },
+  "ollama": {
+    "os": "linux",
+    "level": "service",
+    "desc": "本地大语言模型推理引擎服务端。"
+  },
+  "vllm": {
+    "os": "linux",
+    "level": "service",
+    "desc": "高吞吐大语言模型 GPU 推理服务器。"
+  },
+  "llama-server": {
+    "os": "linux",
+    "level": "service",
+    "desc": "llama.cpp 轻量本地大模型 API 服务。"
+  },
+  "bash": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Bourne Again Shell 命令行交互解释器。"
+  },
+  "zsh": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Z Shell 高级交互式命令行解释器。"
+  },
+  "sh": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "POSIX 标准系统命令行脚本解释器。"
+  },
+  "fish": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "友好交互式命令行 Shell。"
+  },
+  "tmux": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "终端多窗口复用会话后台进程。"
+  },
+  "screen": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "GNU 终端会话保持与复用工具。"
+  },
+  "vim": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "终端文本编辑器进程。"
+  },
+  "nvim": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Neovim 现代终端代码编辑器。"
+  },
+  "nano": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "简易终端文本编辑器。"
+  },
+  "htop": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "交互式进程与系统资源实时查看器。"
+  },
+  "btop": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "图形化终端资源监视器。"
+  },
+  "top": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "标准系统进程实时监控命令。"
+  },
+  "curl": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "命令行 HTTP/HTTPS 文件传输与接口请求工具。"
+  },
+  "wget": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "命令行文件下载工具。"
+  },
+  "rsync": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "增量文件同步与远程备份工具。"
+  },
+  "tar": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "文件归档与压缩打包工具。"
+  },
+  "unzip": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "ZIP 压缩包解压工具。"
+  },
+  "7z": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "7-Zip 高压缩率归档工具。"
+  },
+  "chromium": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Chromium 开源网页浏览器渲染进程。"
+  },
+  "chrome": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Google Chrome 浏览器主进程或标签页渲染进程。"
+  },
+  "firefox": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Mozilla Firefox 浏览器进程。"
+  },
+  "code": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "VS Code 桌面或远程代码编辑器进程。"
+  },
+  "thunar": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "XFCE 轻量级图形文件管理器。"
+  },
+  "rofi": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "X11 应用快速启动器与菜单弹窗进程。"
+  },
+  "feh": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "轻量级 X11 图片查看器与桌面壁纸设置工具。"
+  },
+  "maim": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "X11 桌面区域截图命令。"
+  },
+  "ffmpeg": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "音视频转码、推流与屏幕录制工具。"
+  },
+  "socat": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "多功能双向网络套接字转发工具。"
+  },
+  "ssh": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "OpenSSH 客户端远程连接进程。"
+  },
+  "scp": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "SSH 安全文件拷贝进程。"
+  },
+  "sftp": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "SSH 交互式安全文件传输客户端。"
+  },
+  "tail": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "实时追踪日志文件末尾输出进程。"
+  },
+  "journalctl": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "查询 systemd 日志的工具进程。"
+  },
+  "grep": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "文本正则搜索过滤进程。"
+  },
+  "rg": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Ripgrep 超高速代码文本检索进程。"
+  },
+  "find": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "文件系统目录树查找进程。"
+  },
+  "sleep": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "容器保活或脚本定时等待占位进程。"
+  },
+  "xmrig": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "高危门罗币 CPU 挖矿程序，通常为入侵后植入，建议核查终止。"
+  },
+  "minerd": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "常见恶意加密货币挖矿进程，会耗尽 CPU 资源。"
+  },
+  "cpuminer": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "未授权 CPU 挖矿脚本进程，建议立即查杀。"
+  },
+  "kinsing": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "知名 Linux 容器恶意挖矿木马守护进程，建议立即排查清除。"
+  },
+  "kdevtmpfsi": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "常见容器挖矿木马伪装进程，通常位于 `/tmp` 目录。"
+  },
+  "masscan": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "高速全网端口扫描工具，若非授权安全测试需警惕外联风险。"
+  },
+  "ncat": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "Ncat 网络监听与反弹 Shell 常用工具，请确认是否为管理员操作。"
+  },
+  "nc": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "Netcat 原始网络读写工具，常被用于临时调试或反弹 Shell。"
+  },
+  "chisel": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "HTTP 内网穿透隧道工具，若非主动部署需核查是否被植入。"
+  },
+  "frpc": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "FRP 内网穿透客户端，请确认是否为可控业务隧道。"
+  },
+  "frps": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "FRP 内网穿透服务端，请核查开放端口安全性。"
+  },
+  "ngrok": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "第三方内网穿透代理客户端，请核对归属权限。"
+  },
+  "mimikatz": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "高危 Windows 凭据窃取安全工具，非授权环境请立即查杀。"
+  },
+  "cobaltstrike": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "高危渗透测试/远控载荷进程，请核查是否被入侵。"
+  },
+  "psexec": {
+    "os": "both",
+    "level": "suspicious",
+    "desc": "远程命令横向移动工具，请确认是否为合法运维行为。"
+  },
+  "System": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 内核系统进程 (PID 4)，所有内核线程的宿主。"
+  },
+  "Idle": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "系统空闲进程，显示各 CPU 核心当前剩余空闲算力百分比。"
+  },
+  "Registry": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 系统注册表内核缓存映射进程。"
+  },
+  "smss.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "会话管理器子系统，系统启动首批用户态核心进程。"
+  },
+  "csrss.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "客户端/服务器运行时子系统，负责控制台与图形子系统基础运行。"
+  },
+  "wininit.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 初始化进程，负责启动服务管理器与本地安全机构。"
+  },
+  "winlogon.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 用户登录、锁屏与 Ctrl+Alt+Del 安全桌面管理进程。"
+  },
+  "services.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 服务控制管理器 (SCM)，管理所有后台系统服务启停。"
+  },
+  "lsass.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "本地安全认证子系统，负责用户密码校验与安全令牌签发，严禁终止。"
+  },
+  "lsaiso.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Credential Guard 隔离安全进程，保护系统域凭据。"
+  },
+  "svchost.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 共享服务宿主进程，承载网络、DNS、更新等关键系统服务。"
+  },
+  "dwm.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "桌面窗口管理器，负责 Windows 界面渲染、透明效果与合成。"
+  },
+  "explorer.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 资源管理器，负责桌面、任务栏、开始菜单与文件夹窗口。"
+  },
+  "sihost.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Shell 基础设施宿主，支撑开始菜单与系统通知栏渲染。"
+  },
+  "fontdrvhost.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "用户态字体隔离驱动宿主进程。"
+  },
+  "taskhostw.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 计划任务与后台通用任务宿主进程。"
+  },
+  "conhost.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "命令行控制台窗口宿主，承载 CMD 与 PowerShell 窗口。"
+  },
+  "WmiPrvSE.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "WMI 系统硬件与管理信息提供程序宿主进程。"
+  },
+  "dllhost.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "COM+ 代理宿主进程，系统组件调用所需。"
+  },
+  "spoolsv.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 打印后台处理程序服务。"
+  },
+  "audiodg.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 音频设备图形隔离进程，处理系统声音输出。"
+  },
+  "MsMpEng.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows Defender 核心实时反恶意软件防病毒服务。"
+  },
+  "NisSrv.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows Defender 网络实时检测安全服务。"
+  },
+  "SecurityHealthService.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 安全中心健康状态监控服务。"
+  },
+  "ctfmon.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 文本服务与中文输入法核心支持进程。"
+  },
+  "ChsIME.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "微软拼音中文输入法进程。"
+  },
+  "RuntimeBroker.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "UWP 现代应用权限与系统 API 代理检查进程。"
+  },
+  "SearchIndexer.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 文件搜索快速索引后台服务。"
+  },
+  "TiWorker.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 模块安装程序工作进程，执行系统更新补丁安装。"
+  },
+  "TrustedInstaller.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 系统核心文件保护与组件安装权限服务。"
+  },
+  "vmmem": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "WSL2 与 Hyper-V 轻量虚拟机占用的真实内存映射进程。"
+  },
+  "vmcompute.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Hyper-V 主机计算服务，调度 Windows 容器与 WHPX MicroVM。"
+  },
+  "vmms.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Hyper-V 虚拟机管理主服务进程。"
+  },
+  "vmwp.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "单个 Hyper-V 虚拟机的工作进程。"
+  },
+  "wslservice.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows Subsystem for Linux 核心管理服务。"
+  },
+  "wsl.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "WSL2 Linux 子系统启动与命令桥接进程。"
+  },
+  "rdpclip.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "远程桌面 (RDP) 剪贴板双向同步进程。"
+  },
+  "mstsc.exe": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 远程桌面连接客户端进程。"
+  },
+  "TermService": {
+    "os": "windows",
+    "level": "critical",
+    "desc": "Windows 远程桌面终端服务。"
+  },
+  "OpenSSH": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 内置 OpenSSH 远程登录服务器进程。"
+  },
+  "sshd.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows OpenSSH 服务端主进程，接收远程终端连接。"
+  },
+  "ssh-agent.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows OpenSSH 私钥认证代理服务。"
+  },
+  "pwsh.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "PowerShell 7 跨平台现代脚本引擎进程。"
+  },
+  "powershell.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows PowerShell 系统管理脚本解释器。"
+  },
+  "cmd.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 传统命令提示符解释器。"
+  },
+  "WindowsTerminal.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "微软现代多标签页 Windows 终端。"
+  },
+  "wt.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Terminal 快速启动器。"
+  },
+  "msedge.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Microsoft Edge 浏览器主进程或标签页进程。"
+  },
+  "msedgewebview2.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Edge WebView2 内嵌网页渲染控件进程。"
+  },
+  "SearchHost.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 11 任务栏搜索框界面宿主进程。"
+  },
+  "ShellExperienceHost.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 开始菜单与系统弹窗视觉宿主。"
+  },
+  "StartMenuExperienceHost.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 11 开始菜单面板进程。"
+  },
+  "Widgets.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 小组件信息流面板进程。"
+  },
+  "PhoneExperienceHost.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 手机连接同步服务进程。"
+  },
+  "OneDrive.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Microsoft OneDrive 云盘同步客户端。"
+  },
+  "Taskmgr.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 任务管理器界面进程。"
+  },
+  "perfmon.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 性能监视器工具进程。"
+  },
+  "regedit.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 注册表编辑器。"
+  },
+  "mmc.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "微软管理控制台（服务、磁盘管理等插件宿主）。"
+  },
+  "msiexec.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows MSI 安装包部署服务进程。"
+  },
+  "smartscreen.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Defender SmartScreen 应用下载安全拦截服务。"
+  },
+  "WerFault.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 错误报告收集器，在程序崩溃时触发。"
+  },
+  "dasHost.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "设备关联框架宿主，管理蓝牙与无线外设配对。"
+  },
+  "wlanext.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Wi-Fi 无线网络扩展框架服务。"
+  },
+  "dnscache": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows DNS 客户端缓存服务。"
+  },
+  "Dhcp": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows DHCP 自动获取局域网 IP 地址服务。"
+  },
+  "wuauserv": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Update 系统自动更新服务。"
+  },
+  "BITS": {
+    "os": "windows",
+    "level": "service",
+    "desc": "后台智能传输服务，低占用下载系统补丁与文件。"
+  },
+  "CryptSvc": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 加密与根证书验证服务。"
+  },
+  "EventLog": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 系统安全与应用事件日志记录服务。"
+  },
+  "Schedule": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 计划任务调度服务。"
+  },
+  "Winmgmt": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 管理规范 (WMI) 核心服务。"
+  },
+  "LanmanServer": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 文件与打印机局域网共享服务端 (SMB)。"
+  },
+  "LanmanWorkstation": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 访问网络共享文件夹客户端服务。"
+  },
+  "BFE": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 防火墙基础过滤引擎服务。"
+  },
+  "mpssvc": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Defender 防火墙策略主服务。"
+  },
+  "Dnscache": {
+    "os": "windows",
+    "level": "service",
+    "desc": "本地 DNS 域名解析缓存服务。"
+  },
+  "PlugPlay": {
+    "os": "windows",
+    "level": "service",
+    "desc": "即插即用硬件驱动识别服务。"
+  },
+  "Power": {
+    "os": "windows",
+    "level": "service",
+    "desc": "系统电源策略与休眠控制服务。"
+  },
+  "ProfSvc": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 用户配置文件加载服务。"
+  },
+  "UserManager": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 多用户会话管理服务。"
+  },
+  "WinRM": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 远程管理协议 (WS-Man) 服务端。"
+  },
+  "vssvc.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 卷影复制 (VSS) 快照备份服务。"
+  },
+  "defragsvc": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 磁盘碎片整理与 SSD TRIM 优化服务。"
+  },
+  "VSS": {
+    "os": "windows",
+    "level": "service",
+    "desc": "卷影复制快照协调服务。"
+  },
+  "Docker Desktop.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Docker Desktop Windows 图形控制面进程。"
+  },
+  "com.docker.backend.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Docker Desktop Windows 核心引擎后台进程。"
+  },
+  "com.docker.build.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Docker Buildx 镜像构建服务进程。"
+  },
+  "qemu-system-x86_64.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 下运行 QEMU/Android 模拟器的虚拟化进程。"
+  },
+  "nginx.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 Nginx 网页与反代服务端。"
+  },
+  "caddy.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 Caddy HTTPS 网关服务。"
+  },
+  "cloudflared.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 Cloudflare Tunnel 穿透进程。"
+  },
+  "sftpgo.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 SFTPGo 双向文件管理服务。"
+  },
+  "whodb.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 WhoDB 可视化数据库面板。"
+  },
+  "postgres.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 PostgreSQL 数据库服务端。"
+  },
+  "mysqld.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 MySQL 数据库服务端。"
+  },
+  "redis-server.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 版 Redis 缓存服务端。"
+  },
+  "python.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Python 脚本运行进程。"
+  },
+  "node.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Node.js 运行时进程。"
+  },
+  "java.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Java 虚拟机运行进程。"
+  },
+  "git.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows Git 版本控制进程。"
+  },
+  "7z.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 7-Zip 命令行归档压缩进程。"
+  },
+  "notepad.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 记事本编辑器。"
+  },
+  "Code.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows VS Code 编辑器进程。"
+  },
+  "WeChat.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "微信桌面客户端进程。"
+  },
+  "DingTalk.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "钉钉办公客户端进程。"
+  },
+  "Feishu.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "飞书办公客户端进程。"
+  },
+  "AnyDesk.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "AnyDesk 远程桌面控制端。"
+  },
+  "rustdesk.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "RustDesk 开源远程桌面控制进程。"
+  },
+  "clash-verge.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Clash Verge 网络代理客户端。"
+  },
+  "mihomo.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Mihomo (Clash.Meta) 代理核心进程。"
+  },
+  "systemd-resolved.service": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "systemd 本机 DNS 解析系统单元。"
+  },
+  "systemd-journald.service": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "systemd 系统日志系统单元。"
+  },
+  "systemd-udevd.service": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "systemd 设备节点管理单元。"
+  },
+  "systemd-logind.service": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "systemd 登录会话控制单元。"
+  },
+  "systemd-timesyncd.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "systemd 时间同步系统单元。"
+  },
+  "docker.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Docker Engine 容器服务 systemd 单元。"
+  },
+  "docker.socket": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Docker Unix Socket 监听触发单元。"
+  },
+  "containerd.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "containerd 容器运行时 systemd 单元。"
+  },
+  "ssh.service": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "Debian/Ubuntu OpenSSH 远程访问服务单元。"
+  },
+  "sshd.service": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "RHEL/Arch OpenSSH 远程访问服务单元。"
+  },
+  "postgresql.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "PostgreSQL 数据库服务 systemd 单元。"
+  },
+  "mysql.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "MySQL 数据库服务 systemd 单元。"
+  },
+  "mariadb.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "MariaDB 数据库服务 systemd 单元。"
+  },
+  "redis-server.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Redis 内存数据库 systemd 单元。"
+  },
+  "nginx.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Nginx 网页服务 systemd 单元。"
+  },
+  "caddy.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Caddy 反向代理 systemd 单元。"
+  },
+  "clamav-daemon.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "ClamAV 常驻查杀引擎 systemd 单元。"
+  },
+  "clamav-freshclam.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "ClamAV 病毒库自动更新单元。"
+  },
+  "ufw.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "UFW 防火墙规则加载 systemd 单元。"
+  },
+  "fail2ban.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Fail2ban 自动防爆破安全防护单元。"
+  },
+  "cron.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "系统定时任务计划服务单元。"
+  },
+  "tailscaled.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Tailscale 组网守护进程 systemd 单元。"
+  },
+  "cyanbox.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "锡安匣 CyanBox 控制平面主服务单元。"
+  },
+  "komodo-periphery.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Komodo 节点探针 systemd 单元。"
+  },
+  "sftpgo.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "SFTPGo 文件网关 systemd 单元。"
+  },
+  "gogs.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Gogs 私有 Git 代码库服务单元。"
+  },
+  "soft-serve.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Soft-Serve 私有 Git 服务单元。"
+  },
+  "grafana-server.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Grafana 监控大盘 systemd 单元。"
+  },
+  "prometheus.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Prometheus 指标采集服务单元。"
+  },
+  "snapd.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Snap 应用沙盒管理服务单元。"
+  },
+  "bluetooth.service": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "系统蓝牙硬件支持服务单元。"
+  },
+  "cups.service": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "系统打印机管理服务单元。"
+  },
+  "avahi-daemon.service": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "局域网 mDNS 广播发现服务单元。"
+  },
+  "ModemManager.service": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "蜂窝移动调制解调器管理单元。"
+  },
+  "wpa_supplicant": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux Wi-Fi WPA2/WPA3 无线认证守护进程。"
+  },
+  "dhclient": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Linux DHCP 客户端网络地址获取进程。"
+  },
+  "polkit-gnome-authentication-agent-1": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "桌面环境管理员授权弹窗代理。"
+  },
+  "gvfsd": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "GNOME/XFCE 虚拟文件系统挂载守护进程（支持回收站与 SFTP）。"
+  },
+  "tumblerd": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "XFCE 文件管理器图片与视频缩略图生成服务。"
+  },
+  "at-spi-bus-launcher": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "Linux 桌面无障碍辅助接口总线进程。"
+  },
+  "xdg-desktop-portal": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "沙盒桌面应用文件选择器与截屏授权门户。"
+  },
+  "xdg-document-portal": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "桌面安全文档访问授权门户。"
+  },
+  "dbus-broker": {
+    "os": "linux",
+    "level": "critical",
+    "desc": "高性能替代型系统 D-Bus 消息路由器。"
+  },
+  "irqbalance.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "多核 CPU 硬件中断均衡服务单元。"
+  },
+  "rsyslog.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "系统日志服务单元。"
+  },
+  "chrony.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "Chrony 网络时间同步服务单元。"
+  },
+  "smartmontools.service": {
+    "os": "linux",
+    "level": "service",
+    "desc": "硬盘 S.M.A.R.T. 预警服务单元。"
+  },
+  "qemu-guest-agent": {
+    "os": "linux",
+    "level": "service",
+    "desc": "KVM/PVE 虚拟机宿主机通信代理，支持优雅关机与 IP 上报。"
+  },
+  "qemu-ga.exe": {
+    "os": "windows",
+    "level": "service",
+    "desc": "Windows 虚拟机 QEMU Guest Agent 宿主机通信代理。"
+  },
+  "cloud-init": {
+    "os": "linux",
+    "level": "service",
+    "desc": "云主机首次启动自动初始化 SSH 密钥与用户脚本。"
+  },
+  "spice-vdagent": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "SPICE 远程桌面剪贴板与自适应分辨率代理。"
+  },
+  "vdagentd": {
+    "os": "linux",
+    "level": "normal",
+    "desc": "SPICE/VNC 虚拟机桌面代理后台进程。"
+  }
+}

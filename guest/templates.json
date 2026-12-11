@@ -1,0 +1,425 @@
+[
+  {
+    "id": "chromium",
+    "family": "browser",
+    "image": "cyanbox/gui:13",
+    "packages": [
+      "openssh-server",
+      "tigervnc-standalone-server",
+      "novnc",
+      "websockify",
+      "dbus-x11",
+      "xauth",
+      "fonts-dejavu-core",
+      "fonts-wqy-microhei",
+      "fontconfig",
+      "chromium"
+    ],
+    "command": [
+      "/usr/local/bin/cyan-session"
+    ],
+    "ports": [
+      6080
+    ],
+    "env": {
+      "CYAN_SESSION": "browser",
+      "LANG": "zh_CN.UTF-8"
+    },
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 8192,
+    "network": "isolated"
+  },
+  {
+    "id": "kiosk",
+    "family": "browser",
+    "image": "cyanbox/gui:13",
+    "packages": [
+      "openssh-server",
+      "tigervnc-standalone-server",
+      "novnc",
+      "websockify",
+      "dbus-x11",
+      "xauth",
+      "fonts-dejavu-core",
+      "fonts-wqy-microhei",
+      "fontconfig",
+      "chromium"
+    ],
+    "command": [
+      "/usr/local/bin/cyan-session"
+    ],
+    "ports": [
+      6080
+    ],
+    "env": {
+      "CYAN_SESSION": "kiosk",
+      "KIOSK_URL": "",
+      "LANG": "zh_CN.UTF-8"
+    },
+    "requires_target_url": true,
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 8192,
+    "network": "isolated"
+  },
+  {
+    "id": "dwm",
+    "family": "desktop",
+    "image": "cyanbox/gui:13",
+    "packages": [
+      "openssh-server",
+      "tigervnc-standalone-server",
+      "novnc",
+      "websockify",
+      "dbus-x11",
+      "xauth",
+      "fonts-dejavu-core",
+      "fonts-wqy-microhei",
+      "fontconfig",
+      "rofi",
+      "x11-xserver-utils",
+      "feh",
+      "picom",
+      "dunst",
+      "sxhkd",
+      "maim",
+      "xclip",
+      "tmux",
+      "thunar",
+      "xterm",
+      "chromium"
+    ],
+    "command": [
+      "/usr/local/bin/cyan-session"
+    ],
+    "ports": [
+      6080
+    ],
+    "env": {
+      "CYAN_SESSION": "dwm",
+      "PICOM_BACKEND": "xrender",
+      "LANG": "zh_CN.UTF-8"
+    },
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 8192,
+    "network": "isolated"
+  },
+  {
+    "id": "xfce",
+    "family": "desktop",
+    "image": "cyanbox/gui:13",
+    "packages": [
+      "openssh-server",
+      "tigervnc-standalone-server",
+      "novnc",
+      "websockify",
+      "dbus-x11",
+      "xauth",
+      "fonts-dejavu-core",
+      "fonts-wqy-microhei",
+      "fontconfig",
+      "x11-xserver-utils",
+      "xfce4-session",
+      "xfce4-panel",
+      "xfdesktop4",
+      "xfwm4",
+      "xfce4-settings",
+      "xfconf",
+      "thunar",
+      "xterm",
+      "gtk2-engines-murrine",
+      "chromium"
+    ],
+    "command": [
+      "/usr/local/bin/cyan-session"
+    ],
+    "ports": [
+      6080
+    ],
+    "env": {
+      "CYAN_SESSION": "xfce",
+      "XFCE_THEME": "Windows-XP-Luna",
+      "WALLPAPER": "/usr/share/backgrounds/xp-bliss.jpg",
+      "LANG": "zh_CN.UTF-8"
+    },
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 8192,
+    "network": "isolated"
+  },
+  {
+    "id": "dev-node",
+    "family": "dev-frontend",
+    "image": "cyanbox/dev:13",
+    "packages": [
+      "openssh-server",
+      "git",
+      "build-essential",
+      "nodejs",
+      "npm",
+      "curl",
+      "jq"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {},
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 10240,
+    "network": "isolated"
+  },
+  {
+    "id": "dev-go",
+    "family": "dev-backend",
+    "image": "cyanbox/dev:13",
+    "packages": [
+      "openssh-server",
+      "git",
+      "build-essential",
+      "golang-go",
+      "curl",
+      "jq"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {},
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 10240,
+    "network": "isolated"
+  },
+  {
+    "id": "dev-rust",
+    "family": "dev-backend",
+    "image": "cyanbox/dev:13",
+    "packages": [
+      "openssh-server",
+      "git",
+      "build-essential",
+      "rustc",
+      "cargo",
+      "pkg-config",
+      "libssl-dev",
+      "curl"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {},
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 12288,
+    "network": "isolated"
+  },
+  {
+    "id": "dev-python",
+    "family": "dev-backend",
+    "image": "cyanbox/dev:13",
+    "packages": [
+      "openssh-server",
+      "git",
+      "build-essential",
+      "python3",
+      "python3-venv",
+      "python3-pip",
+      "curl",
+      "jq"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {},
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 10240,
+    "network": "isolated"
+  },
+  {
+    "id": "dev-android",
+    "family": "dev-backend",
+    "image": "cyanbox/dev-android:13",
+    "packages": [
+      "openssh-server",
+      "git",
+      "build-essential",
+      "openjdk-21-jdk",
+      "adb",
+      "fastboot",
+      "apksigner",
+      "zipalign",
+      "curl",
+      "unzip",
+      "xz-utils",
+      "libglu1-mesa"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {
+      "ANDROID_SDK_ROOT": "/opt/android-sdk",
+      "FLUTTER_HOME": "/opt/flutter"
+    },
+    "cpus": 2,
+    "memory_mib": 4096,
+    "disk_mib": 16384,
+    "network": "isolated"
+  },
+  {
+    "id": "monitor",
+    "family": "security",
+    "image": "cyanbox/sec:13",
+    "packages": [
+      "openssh-server",
+      "tcpdump",
+      "tshark",
+      "termshark",
+      "nmap",
+      "curl",
+      "jq"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {},
+    "cpus": 1,
+    "memory_mib": 1024,
+    "disk_mib": 8192,
+    "network": "isolated"
+  },
+  {
+    "id": "web-analysis",
+    "family": "security",
+    "image": "cyanbox/sec:13",
+    "packages": [
+      "openssh-server",
+      "mitmproxy",
+      "ffuf",
+      "gobuster",
+      "curl",
+      "jq",
+      "openssl"
+    ],
+    "command": [
+      "mitmweb",
+      "--web-host",
+      "0.0.0.0",
+      "--web-port",
+      "8081",
+      "--listen-port",
+      "8080",
+      "--set",
+      "web_open_browser=false"
+    ],
+    "ports": [
+      8080,
+      8081
+    ],
+    "env": {},
+    "cpus": 1,
+    "memory_mib": 1024,
+    "disk_mib": 8192,
+    "network": "isolated"
+  },
+  {
+    "id": "reverse-forensics",
+    "family": "security",
+    "image": "cyanbox/sec:13",
+    "packages": [
+      "openssh-server",
+      "binutils",
+      "gdb",
+      "strace",
+      "ltrace",
+      "sleuthkit",
+      "yara",
+      "binwalk",
+      "libimage-exiftool-perl",
+      "tshark",
+      "xxd",
+      "file",
+      "python3"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {},
+    "cpus": 1,
+    "memory_mib": 1024,
+    "disk_mib": 8192,
+    "network": "isolated"
+  },
+  {
+    "id": "honeypot",
+    "family": "security",
+    "image": "cyanbox/honeypot:13",
+    "packages": [
+      "endlessh",
+      "curl",
+      "ca-certificates"
+    ],
+    "command": [
+      "/usr/local/bin/cyan-honeypot"
+    ],
+    "ports": [
+      2222,
+      8080
+    ],
+    "env": {
+      "HONEYPOT_ENGINE": "beelzebub+endlessh"
+    },
+    "cpus": 1,
+    "memory_mib": 512,
+    "disk_mib": 4096,
+    "network": "isolated"
+  },
+  {
+    "id": "agent",
+    "family": "agent",
+    "image": "cyanbox/agent:13",
+    "packages": [
+      "openssh-server",
+      "ca-certificates",
+      "git",
+      "build-essential",
+      "python3",
+      "python3-venv",
+      "nodejs",
+      "npm",
+      "curl",
+      "jq",
+      "ripgrep",
+      "fd-find",
+      "tar"
+    ],
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "ports": [],
+    "env": {
+      "AGENT_REMOTE_MODE": "host-mcp-exec"
+    },
+    "cpus": 2,
+    "memory_mib": 2048,
+    "disk_mib": 8192,
+    "network": "isolated"
+  }
+]

@@ -1,0 +1,52 @@
+# Super(=Mod4) + v 打开 Clipman
+super + v
+    /usr/local/bin/clipmenu-img
+# 截图：全屏保存
+Print
+    maim ~/Pictures/$(date +%s).png
+
+# 选择区域并保存
+shift + Print
+    maim --select ~/Pictures/$(date +%s).png
+
+# 选择区域并复制到剪贴板
+ctrl + shift + Print
+    maim --select | xclip -selection clipboard -t image/png
+
+# 亮度
+ctrl + shift + super + plus
+    brightnessctl set +10%
+
+ctrl + shift + super + KP_Subtract
+    brightnessctl set 10%-
+
+# 切换透明度
+shift + ctrl + super + o
+    ~/.local/bin/picom-swap-bak.sh
+
+# 划词翻译
+shift + alt + 1
+    /home/box/Workspace/EzeTranslate/EzeTranslate -x
+
+# ocr翻译
+shift + alt + 2
+    /home/box/Workspace/EzeTranslate/EzeTranslate -ot
+
+# Ctrl+Shift+Alt+T 启动剪贴板模拟键入
+ctrl + shift + alt + t
+    $HOME/.local/bin/clip-type.sh
+
+# Ctrl+Shift+Alt+E 停止键入
+ctrl + shift + alt + e
+
+# Ctrl+Shift+Alt+T 启动剪贴板模拟键入
+ctrl + shift + alt + t
+    $HOME/.local/bin/clip-type.sh
+
+# F8 停止键入
+F8
+    $HOME/.local/bin/clip-type-stop.sh
+
+# SSH 工作区 (Win+s)
+super + s
+    /usr/local/bin/ssh-tmux

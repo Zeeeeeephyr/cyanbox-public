@@ -1,0 +1,13 @@
+name = "cyanbox-pay-gateway"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "PAY_KV"
+id = "26ab26d60e5e44af9746c071bc9edce4"
+
+[vars]
+ADMIN_EMAIL = "admin@3417087.xyz"
+MAIL_FROM = "CyanBox <noreply@3417087.xyz>"
+DEFAULT_CALLBACK_URL = "https://8090-cyanbox-commons.3417087.xyz/api/v1/storefront/webhook"
+CYANBOX_HUB_URL = "https://8090-cyanbox-commons.3417087.xyz"

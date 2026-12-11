@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>无垣</title>
+  <link rel="icon" type="image/webp" href="/logo.webp">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/index.css">
+</head>
+<body class="bg-[#FFFFFF] text-black min-h-screen antialiased font-['Noto_Serif_SC']">
+  <div id="up-overlay" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center">
+    <div class="text-white text-2xl font-semibold tracking-widest">上线中...</div>
+  </div>
+  <div id="copy-toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-white border border-gray-200 rounded-lg shadow-lg px-4 py-2 flex items-center gap-2 text-sm text-black">
+    <i data-lucide="check-circle" class="text-[#16A34A] text-base"></i>
+    <span>已复制到剪贴板</span>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-6 py-8 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="status-dot" class="inline-block w-3 h-3 rounded-full bg-[#DC2626]"></span>
+        <img src="/logo.webp" alt="无垣" class="h-8 w-8 rounded">
+        <h1 class="text-xl font-semibold tracking-tight">无垣</h1>
+        <span class="text-xs text-gray-500">大道无垣，万物自化</span>
+        <span id="mode-badge" class="text-xs font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-600">STOPPED</span>
+        <span id="proc-badges" class="text-xs font-mono text-gray-500"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="restartService()" class="px-2.5 py-1.5 text-xs rounded border border-blue-700 text-blue-700">重启服务</button>
+        <button id="btn-probe" onclick="manualProbe()" class="hidden px-2.5 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-50 cursor-pointer">
+          <i data-lucide="refresh-cw" class="align-middle mr-1"></i>手动复测
+        </button>
+        <button id="btn-force-v4" onclick="forceDirect('ipv4')" class="hidden px-2.5 py-1.5 text-xs rounded border border-blue-700 text-blue-700">强行 V4 直连</button>
+        <button id="btn-force-v6" onclick="forceDirect('ipv6')" class="hidden px-2.5 py-1.5 text-xs rounded border border-blue-700 text-blue-700">强行 V6 直连</button>
+        <button id="btn-force-tunnel" onclick="forceTunnel()" class="hidden px-2.5 py-1.5 text-xs font-medium rounded border border-blue-700 text-blue-700 bg-blue-50 hover:bg-blue-100 cursor-pointer">
+          <i data-lucide="git-branch" class="align-middle mr-1"></i>切回 Tunnel
+        </button>
+        <button id="btn-down" onclick="gatewayDown()" class="hidden px-3 py-1.5 text-sm font-medium rounded border border-gray-300 hover:bg-gray-50 cursor-pointer">
+          <i data-lucide="square" class="align-middle mr-1"></i>停止
+        </button>
+      </div>
+    </header>
+
+    <div id="mode-reason" class="text-xs text-gray-500 font-mono"></div>
+    <div id="diag-bar" class="hidden text-xs font-mono text-gray-600 bg-gray-50 border border-gray-200 rounded px-3 py-2 space-y-0.5"></div>
+    <div id="error-banner" class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-[#DC2626] font-mono"></div>
+
+    <section id="up-section" class="border border-gray-200 rounded-lg p-4 space-y-3">
+      <form onsubmit="gatewayUp(event)" class="flex flex-wrap items-center gap-3">
+        <input id="in-prefix" type="text" placeholder="prefix (e.g. demo)" required pattern="[a-z0-9-]{2,32}"
+          class="flex-1 min-w-[160px] px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-[#1D4ED8]">
+        <input id="in-default-port" type="number" min="3000" max="65535" placeholder="默认端口 (可选)"
+          class="w-36 px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-[#1D4ED8]">
+        <button id="btn-up" type="submit" class="px-4 py-2 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-blue-800 cursor-pointer">
+          <i data-lucide="power" class="align-middle mr-1"></i>上线
+        </button>
+      </form>
+    </section>
+
+    <section id="info-panel" class="border border-gray-200 rounded-lg p-4 space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+        <div class="p-3 bg-gray-50 rounded flex items-center justify-between gap-2">
+          <div class="truncate">
+            <div class="text-xs text-gray-500">节点前缀</div>
+            <span id="val-prefix" class="font-mono font-medium">-</span>
+          </div>
+          <button onclick="copyText('val-prefix', this)" class="p-1.5 text-gray-500 hover:text-[#1D4ED8] cursor-pointer" title="复制">
+            <i data-lucide="copy"></i>
+          </button>
+        </div>
+        <div class="p-3 bg-gray-50 rounded flex items-center justify-between gap-2">
+          <div class="truncate">
+            <div class="text-xs text-gray-500">无垣登录入口</div>
+            <a id="val-auth" href="#" target="_blank" class="font-mono text-[#1D4ED8] hover:underline">-</a>
+          </div>
+          <button onclick="copyText('val-auth', this)" class="p-1.5 text-gray-500 hover:text-[#1D4ED8] cursor-pointer" title="复制">
+            <i data-lucide="copy"></i>
+          </button>
+        </div>
+        <div class="p-3 bg-gray-50 rounded flex items-center justify-between gap-2">
+          <div class="truncate">
+            <div class="text-xs text-gray-500">API Key</div>
+            <span id="val-apikey" class="font-mono">-</span>
+          </div>
+          <button onclick="copyText('val-apikey', this)" class="p-1.5 text-gray-500 hover:text-[#1D4ED8] cursor-pointer" title="复制">
+            <i data-lucide="copy"></i>
+          </button>
+        </div>
+        <div class="p-3 bg-gray-50 rounded flex items-center justify-between gap-2">
+          <div class="truncate">
+            <div class="text-xs text-gray-500">SSO 账号 / 密码</div>
+            <span id="val-sso" class="font-mono">-</span>
+          </div>
+          <button onclick="copyText('val-sso', this)" class="p-1.5 text-gray-500 hover:text-[#1D4ED8] cursor-pointer" title="复制">
+            <i data-lucide="copy"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="border border-gray-200 rounded-lg p-4 flex items-center justify-between text-sm"><span>内置体检服务：<span id="self-test-port">-</span></span><button onclick="exposeSelfTest()" class="rounded bg-blue-700 px-3 py-2 text-white">暴露体检服务</button></section>
+
+    <section class="border border-gray-200 rounded-lg p-4 space-y-4">
+      <form onsubmit="exposeItem(event)" class="flex flex-wrap items-center gap-3">
+        <select id="in-type" onchange="onTypeChange()" class="px-3 py-2 text-sm border border-gray-300 rounded bg-white focus:outline-none focus:border-[#1D4ED8]">
+          <option value="http">HTTP (3000-65535)</option>
+          <option value="tcp">TCP (1-65535)</option>
+          <option value="unix">UNIX Socket</option>
+        </select>
+        <input id="in-port" type="number" min="1" max="65535" placeholder="端口 (e.g. 3000)"
+          class="flex-1 min-w-[140px] px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-[#1D4ED8]">
+        <input id="in-socket" type="text" placeholder="/var/run/docker.sock"
+          class="hidden flex-1 min-w-[180px] px-3 py-2 text-sm border border-gray-300 rounded font-mono focus:outline-none focus:border-[#1D4ED8]">
+        <label id="wrap-public" class="flex items-center gap-1.5 text-sm cursor-pointer">
+          <input id="in-public" type="checkbox" class="accent-[#1D4ED8]">
+          <span>Public</span>
+        </label>
+        <button type="submit" class="px-4 py-2 text-sm font-medium rounded bg-[#1D4ED8] text-white hover:bg-blue-800 cursor-pointer">
+          <i data-lucide="plus" class="align-middle mr-1"></i>暴露服务
+        </button>
+      </form>
+
+      <div id="ports-list" class="divide-y divide-gray-100 text-sm"></div>
+    </section>
+
+    <section class="border border-gray-200 rounded-lg p-4">
+      <div class="text-xs font-medium text-gray-500 mb-2">LOGS</div>
+      <pre id="recent-logs" class="text-xs font-mono text-gray-600 bg-gray-50 p-3 rounded max-h-40 overflow-y-auto whitespace-pre-wrap">-</pre>
+    </section>
+  </main>
+
+  <script>
+    const DOT_COLORS = { green: 'bg-green-600', amber: 'bg-yellow-500', red: 'bg-red-600' };
+
+    async function api(path, body) {
+      const opts = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+      const res = await fetch(path, opts);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function onTypeChange() {
+      const t = document.getElementById('in-type').value;
+      document.getElementById('in-port').classList.toggle('hidden', t === 'unix');
+      document.getElementById('in-socket').classList.toggle('hidden', t !== 'unix');
+      document.getElementById('wrap-public').classList.toggle('hidden', t !== 'http');
+    }
+
+    function isFullyReady(s) {
+      if (!s || !s.running) return false;
+      const p = s.processes || {};
+      if (!p.caddy || !p.tinyauth) return false;
+      if (s.mode === 'tunnel' && !p.cloudflared) return false;
+      return true;
+    }
+
+    let gatewayRunning = false;
+
+    function render(s) {
+      gatewayRunning = !!s.running;
+      document.getElementById('self-test-port').textContent = s.self_test_port || '-';
+      window.selfTestPort = s.self_test_port;
+      window.manualIPs = { ipv4: s.manual_ipv4 || "", ipv6: s.manual_ipv6 || "" };
+      const dot = document.getElementById('status-dot');
+      dot.className = 'inline-block w-3 h-3 rounded-full ' + (DOT_COLORS[s.health] || 'bg-red-600');
+      document.getElementById('mode-badge').textContent = (s.mode || 'stopped').toUpperCase();
+      document.getElementById('mode-reason').textContent = s.error_detail ? `${s.mode_reason || ''} | ERR: ${s.error_detail}` : (s.mode_reason || '');
+      const procs = s.processes || {};
+      document.getElementById('proc-badges').textContent = ['caddy', 'tinyauth', 'cloudflared'].map(n => `${n}:${procs[n] ? 'UP' : 'DOWN'}`).join(' ');
+      document.getElementById('recent-logs').textContent = (s.recent_logs && s.recent_logs.length) ? s.recent_logs.join('\n') : '-';
+
+      document.getElementById('btn-down').classList.toggle('hidden', !s.running);
+      document.getElementById('btn-probe').classList.toggle('hidden', !s.running);
+      document.getElementById('btn-force-v4').classList.toggle('hidden', !s.running || s.mode === 'ipv4_direct');
+      document.getElementById('btn-force-v6').classList.toggle('hidden', !s.running || s.mode === 'ipv6_dual');
+      document.getElementById('btn-force-tunnel').classList.toggle('hidden', !s.running || (s.mode === 'tunnel') || (s.mode === 'stopped'));
+      document.getElementById('btn-up').classList.toggle('hidden', !!s.running);
+
+      const diagEl = document.getElementById('diag-bar');
+      const diagEntries = Object.entries(s.diagnostics || {});
+      if (diagEntries.length > 0 && s.running) {
+        diagEl.innerHTML = diagEntries.map(([k, v]) => `<div><span class="text-gray-400">${k}:</span> ${v}</div>`).join('');
+        diagEl.classList.remove('hidden');
+      } else {
+        diagEl.classList.add('hidden');
+      }
+
+      if (s.prefix && !document.getElementById('in-prefix').value) {
+        document.getElementById('in-prefix').value = s.prefix;
+      }
+      if (s.default_port && !document.getElementById('in-default-port').value) {
+        document.getElementById('in-default-port').value = s.default_port;
+      }
+
+      document.getElementById('val-prefix').textContent = s.prefix || '-';
+      const authUrl = s.prefix ? `https://auth-${s.prefix}-commons.3417087.xyz` : '';
+      const authEl = document.getElementById('val-auth');
+      authEl.textContent = authUrl || '-';
+      authEl.href = authUrl || '#';
+
+      document.getElementById('val-apikey').textContent = s.api_key || '-';
+      document.getElementById('val-sso').textContent = s.sso_user ? `${s.sso_user} / ${s.sso_password}` : '-';
+
+      const list = document.getElementById('ports-list');
+      list.innerHTML = '';
+      (s.exposed_ports || []).sort((a, b) => (a.id || '').localeCompare(b.id || '')).forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'py-3 flex flex-wrap items-center justify-between gap-2';
+        const kind = p.type || 'http';
+        if (kind === 'tcp' || kind === 'unix') {
+          const title = kind === 'tcp' ? `TCP :${p.port}` : `UNIX ${p.socket_path}`;
+          row.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-blue-50 text-[#1D4ED8] uppercase">${kind}</span>
+                <span class="font-medium font-mono">${title}</span>
+              </div>
+              <div class="text-xs font-mono text-gray-600">${p.hostname || ''}</div>
+              <div class="flex items-center gap-1.5 text-xs font-mono">
+                <span class="text-gray-400">连接:</span>
+                <code class="bg-gray-50 px-1.5 py-0.5 rounded">${p.connect_cmd || ''}</code>
+                <button onclick="copyRaw('${p.connect_cmd || ''}', this)" class="text-gray-400 hover:text-[#1D4ED8] cursor-pointer" title="复制"><i data-lucide="copy"></i></button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="unexposeItem('${p.id}')" class="p-1 text-gray-400 hover:text-[#DC2626] cursor-pointer"><i data-lucide="trash-2"></i></button>
+            </div>`;
+        } else {
+          const isPub = p.auth === 'public';
+          const directLine = p.direct_url
+            ? `<div class="flex items-center gap-1.5 text-xs font-mono"><span class="text-gray-400">直连:</span><a href="${p.direct_url}" target="_blank" class="text-[#1D4ED8] hover:underline">${p.direct_url}</a><button onclick="copyRaw('${p.direct_url}', this)" class="text-gray-400 hover:text-[#1D4ED8] cursor-pointer" title="复制"><i data-lucide="copy"></i></button></div>`
+            : '';
+          row.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-gray-100 text-gray-700">HTTP</span>
+                <span class="font-medium font-mono">:${p.port}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs font-mono"><span class="text-gray-400">代理:</span><a href="${p.proxy_url}" target="_blank" class="text-[#1D4ED8] hover:underline">${p.proxy_url}</a><button onclick="copyRaw('${p.proxy_url}', this)" class="text-gray-400 hover:text-[#1D4ED8] cursor-pointer" title="复制"><i data-lucide="copy"></i></button></div>
+              ${directLine}
+              <div class="flex items-center gap-1.5 text-xs font-mono"><span class="text-gray-400">免登:</span><a href="${p.token_url}" target="_blank" class="text-[#1D4ED8] hover:underline">${p.token_url}</a><button onclick="copyRaw('${p.token_url}', this)" class="text-gray-400 hover:text-[#1D4ED8] cursor-pointer" title="复制"><i data-lucide="copy"></i></button></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="togglePolicy(${p.port}, '${isPub ? 'protected' : 'public'}')" class="px-2.5 py-1 text-xs rounded font-medium cursor-pointer ${isPub ? 'bg-green-100 text-[#16A34A]' : 'bg-blue-50 text-[#1D4ED8]'}">${isPub ? 'PUBLIC' : 'PROTECTED'}</button>
+              <button onclick="unexposeItem('${p.id}', ${p.port})" class="p-1 text-gray-400 hover:text-[#DC2626] cursor-pointer"><i data-lucide="trash-2"></i></button>
+            </div>`;
+        }
+        list.appendChild(row);
+      });
+      window.lucide?.createIcons();
+    }
+
+    async function refresh() {
+      try { render(await api('/api/status')); } catch {}
+    }
+
+    async function gatewayUp(e) {
+      e.preventDefault();
+      const overlay = document.getElementById('up-overlay');
+      const errBanner = document.getElementById('error-banner');
+      errBanner.classList.add('hidden');
+      errBanner.textContent = '';
+      overlay.classList.remove('hidden');
+      try {
+        const prefix = document.getElementById('in-prefix').value.trim();
+        const dp = Number(document.getElementById('in-default-port').value) || 0;
+        let status = await api('/api/up', { prefix, mode: 'tunnel', default_port: dp });
+        const deadline = Date.now() + 15000;
+        while (!isFullyReady(status) && Date.now() < deadline) {
+          if (status.error_detail) throw new Error(status.error_detail);
+          await new Promise(r => setTimeout(r, 500));
+          status = await api('/api/status');
+        }
+        if (status.error_detail) throw new Error(status.error_detail);
+        if (!isFullyReady(status)) {
+          throw new Error('上线超时（15s），cloudflared 或网关组件未就绪，请查看下方日志');
+        }
+        render(status);
+      } catch (err) {
+        errBanner.textContent = '上线失败: ' + (err.message || err);
+        errBanner.classList.remove('hidden');
+        await refresh();
+      } finally {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    async function restartService() {
+      try { await api('/api/restart', {}); setTimeout(refresh, 3000); }
+      catch (err) { const e=document.getElementById('error-banner'); e.textContent=err.message; e.classList.remove('hidden'); }
+    }
+
+    async function gatewayDown() {
+      render(await api('/api/down', {}));
+    }
+
+    async function manualProbe() {
+      const res = await api('/api/probe', {});
+      if (res.status) render(res.status);
+    }
+
+    async function forceDirect(stack) {
+      const address = prompt(`填写公网 ${stack === 'ipv4' ? 'IPv4' : 'IPv6'} 地址；留空使用自动检测`, (window.manualIPs || {})[stack] || '');
+      if (address === null) return;
+      const errBanner = document.getElementById('error-banner');
+      errBanner.classList.add('hidden');
+      try {
+        render(await api('/api/manual-ip', { stack, address }));
+      } catch (err) {
+        errBanner.textContent = '强行试直连失败: ' + (err.message || err);
+        errBanner.classList.remove('hidden');
+      }
+    }
+
+    async function forceTunnel() {
+      const errBanner = document.getElementById('error-banner');
+      errBanner.classList.add('hidden');
+      try {
+        render(await api('/api/force-tunnel', {}));
+      } catch (err) {
+        errBanner.textContent = '切回 Tunnel失败: ' + (err.message || err);
+        errBanner.classList.remove('hidden');
+      }
+    }
+
+    async function exposeSelfTest() {
+      try { if (!window.selfTestPort) throw new Error('体检服务未启动'); await api('/api/expose', {type:'http', port:window.selfTestPort, public:false}); await refresh(); }
+      catch (err) { const e=document.getElementById('error-banner'); e.textContent=err.message; e.classList.remove('hidden'); }
+    }
+
+    async function exposeItem(e) {
+      e.preventDefault();
+      const errBanner = document.getElementById('error-banner');
+      errBanner.classList.add('hidden');
+      try {
+        const t = document.getElementById('in-type').value;
+        const port = Number(document.getElementById('in-port').value) || 0;
+        const socketPath = document.getElementById('in-socket').value.trim();
+        const pub = document.getElementById('in-public').checked;
+        await api('/api/expose', { type: t, port, socket_path: socketPath, public: pub });
+        document.getElementById('in-port').value = '';
+        document.getElementById('in-socket').value = '';
+        await refresh();
+      } catch (err) {
+        errBanner.textContent = '暴露失败: ' + (err.message || err);
+        errBanner.classList.remove('hidden');
+      }
+    }
+
+    async function unexposeItem(id, port = 0) {
+      await api('/api/unexpose', { id, port });
+      await refresh();
+    }
+
+    async function togglePolicy(port, auth) {
+      await api('/api/policy', { port, auth });
+      await refresh();
+    }
+
+    let toastTimer = null;
+    function showCopyFeedback(btn) {
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 1800);
+      if (btn) {
+        btn.classList.add('text-green-600');
+        setTimeout(() => btn.classList.remove('text-green-600'), 1500);
+      }
+    }
+
+    async function copyText(id, btn) {
+      const t = document.getElementById(id).textContent;
+      if (t && t !== '-') {
+        await navigator.clipboard?.writeText(t);
+        showCopyFeedback(btn);
+      }
+    }
+
+    async function copyRaw(t, btn) {
+      await navigator.clipboard?.writeText(t);
+      showCopyFeedback(btn);
+    }
+
+    window.lucide?.createIcons();
+    refresh();
+    setInterval(refresh, 5000);
+  </script>
+</body>
+</html>

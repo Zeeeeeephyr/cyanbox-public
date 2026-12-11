@@ -1,0 +1,282 @@
+[
+  {
+    "id": "pandastack-ai-suite",
+    "source": "PandaStack",
+    "repo": "https://github.com/pandastack-io/pandastack-ai",
+    "title": "PandaStack 全栈中文工具箱",
+    "category": "全栈套件",
+    "image": "ghcr.io/pandastack-io/pandastack-ai:latest",
+    "ports": [
+      8080,
+      3000
+    ],
+    "desc": "开箱即用的开源全栈服务编排与镜像加速工具箱，适配中文自托管工作流。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "pandastack-agent-runtime",
+    "source": "PandaStack",
+    "repo": "https://github.com/pandastack-io/pandastack-ai",
+    "title": "PandaStack AI 运维节点",
+    "category": "AI 算力",
+    "image": "ghcr.io/pandastack-io/pandastack-agent:latest",
+    "ports": [
+      8090
+    ],
+    "desc": "内置 Ansible 与监控探针的自动化服务器管理与 AI 运维容器。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "pullrun-runner",
+    "source": "Pullrun",
+    "repo": "https://github.com/pullrun/pullrun",
+    "title": "Pullrun 极速容器启动器",
+    "category": "运行时调度",
+    "image": "ghcr.io/pullrun/pullrun:latest",
+    "ports": [
+      9090,
+      8080
+    ],
+    "desc": "单命令拉取并自动暴露端口的轻量容器与微服务极速运行器。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "pullrun-control-plane",
+    "source": "Pullrun",
+    "repo": "https://github.com/pullrun/pullrun",
+    "title": "Pullrun 控制面节点",
+    "category": "运行时调度",
+    "image": "ghcr.io/pullrun/control-plane:latest",
+    "ports": [
+      8080,
+      50051
+    ],
+    "desc": "轻量级容器编排控制节点，支持零配置端点注册与快速发布。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "e2b-code-interpreter",
+    "source": "E2B",
+    "repo": "https://github.com/e2b-dev/runtime",
+    "title": "E2B 代码执行沙盒",
+    "category": "Agent 沙箱",
+    "image": "e2bdev/code-interpreter:latest",
+    "ports": [
+      49999,
+      8888
+    ],
+    "desc": "面向 AI Agent 的隔离代码解释器沙盒，支持 Python/JS Jupyter 内核与安全执行。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "e2b-desktop-sandbox",
+    "source": "E2B",
+    "repo": "https://github.com/e2b-dev/runtime",
+    "title": "E2B 浏览器与桌面沙盒",
+    "category": "Agent 沙箱",
+    "image": "e2bdev/desktop:latest",
+    "ports": [
+      6080,
+      49983
+    ],
+    "desc": "面向自动化测试与计算机视觉代理的隔离图形桌面运行时。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "cua-ubuntu-desktop",
+    "source": "Cua Spaces",
+    "repo": "https://github.com/trycua/cua",
+    "title": "Cua 视觉操控 Ubuntu 桌面",
+    "category": "AI 桌面",
+    "image": "trycua/cua-ubuntu:latest",
+    "ports": [
+      6901,
+      8000
+    ],
+    "desc": "专为 Computer-Use Agent 打造的 Ubuntu 图形控制工作空间，支持键鼠自动化。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "cua-xfce-sandbox",
+    "source": "Cua Spaces",
+    "repo": "https://github.com/trycua/cua",
+    "title": "Cua 轻量 XFCE 智能体桌面",
+    "category": "AI 桌面",
+    "image": "trycua/cua-xfce:latest",
+    "ports": [
+      6901,
+      5900
+    ],
+    "desc": "低内存占用的智能体操作桌面沙盒，内置 VNC 与无障碍界面控制接口。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "webtop-latest",
+    "source": "LinuxServer.io",
+    "repo": "https://github.com/linuxserver/docker-webtop",
+    "title": "Webtop Ubuntu XFCE 云桌面",
+    "category": "网页云桌面",
+    "image": "lscr.io/linuxserver/webtop:latest",
+    "ports": [
+      3000,
+      3001
+    ],
+    "desc": "LinuxServer.io 基于 Ubuntu 与 XFCE 的网页版远程桌面，开箱支持音频与剪切板。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "webtop-ubuntu-kde",
+    "source": "LinuxServer.io",
+    "repo": "https://github.com/linuxserver/docker-webtop",
+    "title": "Webtop Ubuntu KDE 云桌面",
+    "category": "网页云桌面",
+    "image": "lscr.io/linuxserver/webtop:ubuntu-kde",
+    "ports": [
+      3000,
+      3001
+    ],
+    "desc": "搭载 KDE Plasma 桌面的现代网页远程工作站，界面精致。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "webtop-alpine-xfce",
+    "source": "LinuxServer.io",
+    "repo": "https://github.com/linuxserver/docker-webtop",
+    "title": "Webtop Alpine XFCE 极简桌面",
+    "category": "网页云桌面",
+    "image": "lscr.io/linuxserver/webtop:alpine-xfce",
+    "ports": [
+      3000,
+      3001
+    ],
+    "desc": "基于 Alpine Linux 的超轻量级网页桌面，镜像体积小、启动迅速。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "webtop-ubuntu-i3",
+    "source": "LinuxServer.io",
+    "repo": "https://github.com/linuxserver/docker-webtop",
+    "title": "Webtop Ubuntu i3 平铺桌面",
+    "category": "网页云桌面",
+    "image": "lscr.io/linuxserver/webtop:ubuntu-i3",
+    "ports": [
+      3000,
+      3001
+    ],
+    "desc": "适合键盘高效操作者的 i3 平铺窗口管理器远程桌面。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "webtop-ubuntu-mate",
+    "source": "LinuxServer.io",
+    "repo": "https://github.com/linuxserver/docker-webtop",
+    "title": "Webtop Ubuntu MATE 云桌面",
+    "category": "网页云桌面",
+    "image": "lscr.io/linuxserver/webtop:ubuntu-mate",
+    "ports": [
+      3000,
+      3001
+    ],
+    "desc": "经典双栏面板风格的 MATE 远程桌面环境。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "webtop-fedora-xfce",
+    "source": "LinuxServer.io",
+    "repo": "https://github.com/linuxserver/docker-webtop",
+    "title": "Webtop Fedora XFCE 云桌面",
+    "category": "网页云桌面",
+    "image": "lscr.io/linuxserver/webtop:fedora-xfce",
+    "ports": [
+      3000,
+      3001
+    ],
+    "desc": "基于 Fedora 的网页版 XFCE 工作空间，软件包更新及时。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "webtop-arch-kde",
+    "source": "LinuxServer.io",
+    "repo": "https://github.com/linuxserver/docker-webtop",
+    "title": "Webtop Arch KDE 云桌面",
+    "category": "网页云桌面",
+    "image": "lscr.io/linuxserver/webtop:arch-kde",
+    "ports": [
+      3000,
+      3001
+    ],
+    "desc": "滚动更新的 Arch Linux KDE Plasma 浏览器远程桌面。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "redroid-android-14",
+    "source": "ReDroid",
+    "repo": "https://github.com/remote-android/redroid-doc",
+    "title": "ReDroid 云手机 (Android 14)",
+    "category": "云手机 / Android",
+    "image": "redroid/redroid:14.0.0-latest",
+    "ports": [
+      5555,
+      6080
+    ],
+    "desc": "无需 QEMU 的高性能容器化 Android 14 云手机，支持 ADB 远程调试与浏览器投屏。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "redroid-android-13",
+    "source": "ReDroid",
+    "repo": "https://github.com/remote-android/redroid-doc",
+    "title": "ReDroid 云手机 (Android 13)",
+    "category": "云手机 / Android",
+    "image": "redroid/redroid:13.0.0-latest",
+    "ports": [
+      5555,
+      6080
+    ],
+    "desc": "无需 QEMU 的高性能容器化 Android 13 云手机，支持 ADB 远程调试与浏览器投屏。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "redroid-android-12",
+    "source": "ReDroid",
+    "repo": "https://github.com/remote-android/redroid-doc",
+    "title": "ReDroid 云手机 (Android 12)",
+    "category": "云手机 / Android",
+    "image": "redroid/redroid:12.0.0-latest",
+    "ports": [
+      5555,
+      6080
+    ],
+    "desc": "无需 QEMU 的高性能容器化 Android 12 云手机，支持 ADB 远程调试与浏览器投屏。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "redroid-android-11",
+    "source": "ReDroid",
+    "repo": "https://github.com/remote-android/redroid-doc",
+    "title": "ReDroid 云手机 (Android 11)",
+    "category": "云手机 / Android",
+    "image": "redroid/redroid:11.0.0-latest",
+    "ports": [
+      5555,
+      6080
+    ],
+    "desc": "无需 QEMU 的高性能容器化 Android 11 云手机，支持 ADB 远程调试与浏览器投屏。",
+    "upstream_fetched": true
+  },
+  {
+    "id": "docker-android-nested-kvm",
+    "source": "Docker-Android",
+    "repo": "https://github.com/budtmo/docker-android",
+    "title": "Docker-Android 11 模拟器 (嵌套 KVM)",
+    "category": "云手机 / Android",
+    "image": "budtmo/docker-android:emulator_11.0",
+    "ports": [
+      6080,
+      5554,
+      5555
+    ],
+    "desc": "基于 KVM 硬件加速的官方 Android 11 模拟器容器，内置 noVNC 与 Appium 测试端口。",
+    "upstream_fetched": true
+  }
+]
